@@ -83,7 +83,7 @@ socketService.initialize(server);
 
 
 const corsOptions = {
-    origin: ["https://voxvertex1-0.netlify.app","http://localhost:5173", "http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:5000", "http://localhost"],
+    origin: ["http://voxvertexsolutions.com", "https://voxvertex1-0.netlify.app","http://localhost:5173", "http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:5000", "http://localhost"],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
@@ -199,17 +199,9 @@ app.get('/', (req, res) => {
 const PORT = process.env.PORT || 3001;
 
 server.listen(PORT, () => {
-    console.log('=== SERVER STARTUP COMPLETE ===');
-    console.log(`🚀 Server Is Running On Port : ${PORT}`);
-    console.log(`🌐 API Base URL: http://localhost:${PORT}/api`);
-    console.log(`📡 Feed Endpoint: http://localhost:${PORT}/api/enhanced-posts/feed`);
-    console.log(`🧪 Test Endpoint: http://localhost:${PORT}/api/enhanced-posts/test`);
-    console.log(`🗄️  DB Test Endpoint: http://localhost:${PORT}/api/enhanced-posts/db-test`);
-    
+   
     // Start background jobs
     startReservationCleanupJob();
     startSubscriptionCleanupJob();
     dbConnect();
-    
-    console.log('===============================');
 });
