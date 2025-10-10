@@ -5,7 +5,7 @@ import { Dispute } from '../../app/dispute/types/disputeTypes';
 export const disputeApi = createApi({
   reducerPath: 'disputeApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://voxvertex20-production.up.railway.app/api',
+    baseUrl: 'https://mission-jai-ganesh-production.up.railway.app/api',
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('accessToken');;
       if (token) {

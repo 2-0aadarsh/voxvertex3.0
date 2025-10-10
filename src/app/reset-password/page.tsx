@@ -51,7 +51,7 @@ export default function ResetPasswordPage() {
     setError('')
 
     try {
-      const response = await fetch('https://voxvertex20-production.up.railway.app/api/auth/reset-password', {
+      const response = await fetch('https://mission-jai-ganesh-production.up.railway.app/api/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 

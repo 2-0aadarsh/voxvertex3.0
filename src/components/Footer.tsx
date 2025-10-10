@@ -145,13 +145,15 @@ const Footer: React.FC = () => {
                   { icon: Linkedin, href: "https://www.linkedin.com/company/voxvertex/" },
                   { icon: Twitter, href: "https://x.com/voxvertex" },
                 ].map((social, index) => (
-                  <Link
+                  <a
                     key={index}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group w-12 h-12 bg-white/20 hover:bg-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
                   >
                     <social.icon className="w-5 h-5 text-white group-hover:text-black transition-colors duration-300" />
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
@@ -287,13 +289,15 @@ const Footer: React.FC = () => {
                   { icon: Linkedin, href: "https://www.linkedin.com/company/voxvertex/" },
                   { icon: Twitter, href: "https://x.com/voxvertex" },
                 ].map((social, index) => (
-                  <Link
+                  <a
                     key={index}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group w-10 h-10 bg-white/20 hover:bg-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
                   >
                     <social.icon className="w-4 h-4 text-white group-hover:text-black transition-colors duration-300" />
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>

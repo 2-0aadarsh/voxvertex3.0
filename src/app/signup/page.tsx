@@ -39,7 +39,7 @@ export default function SignupPage() {
                 onClick={() => {
                   window.location.href = '/signup/login'
                 }}
-                className="text-orange-500 hover:underline"
+                className="text-orange-500 hover:underline cursor-pointer"
               >
                 Sign in
               </button>

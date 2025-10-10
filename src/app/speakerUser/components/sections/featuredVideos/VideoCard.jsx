@@ -54,7 +54,7 @@ const VideoCard = ({ title, duration, views, thumbnail, videoUrl }) => {
     else if (url.startsWith("/")) {
       processedUrl = `${
         process.env.NEXT_PUBLIC_API_URL ||
-        "https://voxvertex20-production.up.railway.app"
+        "https://mission-jai-ganesh-production.up.railway.app"
       }${url}`;
     }
     // If it's a Cloudinary URL without protocol, add https

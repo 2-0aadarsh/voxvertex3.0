@@ -1,6 +1,6 @@
 import { SignupResponse } from "../types";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://voxvertex20-production.up.railway.app/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mission-jai-ganesh-production.up.railway.app/api';
 
 /**
  * Register a new user

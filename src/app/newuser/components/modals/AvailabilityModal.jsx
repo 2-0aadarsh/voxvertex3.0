@@ -151,7 +151,7 @@ const AvailabilityModal = ({
       };
 
       const res = await fetch(
-        "https://voxvertex20-production.up.railway.app/api/availability",
+        "https://mission-jai-ganesh-production.up.railway.app/api/availability",
         {
           method: "POST",
           headers: {

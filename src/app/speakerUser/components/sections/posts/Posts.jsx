@@ -28,7 +28,7 @@ const Post = () => {
       try {
         const apiUrl = `${
           process.env.NEXT_PUBLIC_API_URL ||
-          "https://voxvertex20-production.up.railway.app/api"
+          "https://mission-jai-ganesh-production.up.railway.app/api"
         }/post/my-posts`;
         const res = await fetch(apiUrl, {
           credentials: "include", // important for cookies (auth)
@@ -64,7 +64,7 @@ const Post = () => {
                   else if (processedUrl.startsWith("/")) {
                     processedUrl = `${
                       process.env.NEXT_PUBLIC_API_URL ||
-                      "https://voxvertex20-production.up.railway.app"
+                      "https://mission-jai-ganesh-production.up.railway.app"
                     }${processedUrl}`;
                   }
                   // If it's a data URL (base64), use as is
@@ -75,7 +75,7 @@ const Post = () => {
                   else {
                     processedUrl = `${
                       process.env.NEXT_PUBLIC_API_URL ||
-                      "https://voxvertex20-production.up.railway.app"
+                      "https://mission-jai-ganesh-production.up.railway.app"
                     }/${processedUrl}`;
                   }
                 }

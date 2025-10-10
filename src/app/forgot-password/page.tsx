@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
     setError('')
 
     try {
-      const response = await fetch('https://voxvertex20-production.up.railway.app/api/auth/forgot-password', {
+      const response = await fetch('https://mission-jai-ganesh-production.up.railway.app/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),
