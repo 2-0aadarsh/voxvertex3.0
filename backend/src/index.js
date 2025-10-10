@@ -209,6 +209,7 @@ server.listen(PORT, () => {
     // Start background jobs
     startReservationCleanupJob();
     startSubscriptionCleanupJob();
+    dbConnect();
     
     console.log('===============================');
 });

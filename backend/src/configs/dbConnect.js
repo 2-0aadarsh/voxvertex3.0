@@ -13,6 +13,7 @@ const dbConnect = async () => {
 
 
     try {
+        console.log("MONGO_URL in config")
         console.log("MONGO_URL from .env:", process.env.MONGO_URL);
         const mongoDbConnection = await mongoose.connect(MONGO_URL);
 
