@@ -106,7 +106,7 @@ const VoxvertexPricingPage = () => {
   console.log("subscriptionData?.subscription?.status:", subscriptionData?.subscription?.status);
   console.log("subscriptionData?.subscription?.trialDaysRemaining:", subscriptionData?.subscription?.trialDaysRemaining);
   console.log("subscriptionData?.subscription?.trialEndDate:", subscriptionData?.subscription?.trialEndDate);
-  console.log("user?.subscription:", user?.subscription);
+  console.log("user?.subscription:", (user as any)?.subscription);
   console.log("user?.activeSubscription:", user?.activeSubscription);
   console.log("subscriptionLoading:", subscriptionLoading);
   console.log("subscriptionError:", subscriptionError);
