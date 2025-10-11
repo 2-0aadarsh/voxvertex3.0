@@ -1,7 +1,7 @@
 import express from 'express';
 import auth from '../middleware/auth.js';
 import { authenticateJWT } from '../middleware/jwtAuth.js';
-import { registerUser, loginUser, getCurrentUser, validateToken, refreshToken, logoutUser, updateBasicInfo, updateProfileImage, getEnhancedProfile, forgotPassword, verifyResetOTP, resendResetOTP, resetPassword, testEmail, deactivateAccount } from '../controllers/enhancedAuthController.js';
+import { registerUser, loginUser, getCurrentUser, validateToken, refreshToken, logoutUser, updateBasicInfo, updateProfileImage, removeProfileImage, getEnhancedProfile, forgotPassword, verifyResetOTP, resendResetOTP, resetPassword, testEmail, deactivateAccount } from '../controllers/enhancedAuthController.js';
 import multer from 'multer';
 
 const router = express.Router();
@@ -109,6 +109,13 @@ router.put('/profile/basic', authenticateJWT, updateBasicInfo);
  * @access  Private
  */
 router.put('/profile/image', authenticateJWT, upload.single('image'), updateProfileImage);
+
+/**
+ * @route   DELETE /api/auth/profile/image
+ * @desc    Remove user profile image
+ * @access  Private
+ */
+router.delete('/profile/image', authenticateJWT, removeProfileImage);
 
 /**
  * @route   GET /api/auth/profile/enhanced

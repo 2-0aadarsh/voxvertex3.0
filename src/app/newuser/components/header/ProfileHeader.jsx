@@ -7,7 +7,7 @@ import { LuBell } from "react-icons/lu";
 import Logo from "@/components/Logo";
 
 const ProfileHeader = () => {
-  const [notifications, setNotifications] = useState(3);
+  const [notifications, setNotifications] = useState(0);
   const router = useRouter();
 
   const handleLogoClick = () => {

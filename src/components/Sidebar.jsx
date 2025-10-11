@@ -152,17 +152,17 @@ const Sidebar = ({ userRole = "newuser" }) => {
         currentPath.startsWith("/events"),
     },
     {
-      icon: <VscCreditCard />,
-      label: "Payments",
-      href: "/payments",
-      active: currentPath === "/payments",
-    },
-    {
       icon: <FaMoneyBillTrendUp />,
       label: "Dispute",
       href: "/dispute",
       active: currentPath === "/dispute" || currentPath.startsWith("/dispute"),
     },
+    // {
+    //   icon: <VscCreditCard />,
+    //   label: "Payments",
+    //   href: "/payments",
+    //   active: currentPath === "/payments",
+    // }
   ];
 
   // Build navigation with role-based items
@@ -209,7 +209,7 @@ const Sidebar = ({ userRole = "newuser" }) => {
 
   return (
     <div
-      className="fixed left-0 top-20 w-64 bg-white border-r border-gray-200 z-40"
+      className="fixed left-0 top-22 w-64 bg-white border-r border-gray-200 z-40"
       style={{ height: "calc(100vh - 80px)" }}
     >
       <div className="p-6 h-full flex flex-col">

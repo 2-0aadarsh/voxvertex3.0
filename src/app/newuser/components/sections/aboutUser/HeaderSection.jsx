@@ -8,6 +8,7 @@ import EditProfile from "./EditProfile";
 import { useAuth } from "../../../../../store/hooks";
 import { useAppDispatch } from "../../../../../store/hooks";
 import { updateUser } from "../../../../../store/slices/authSlice";
+import { useGetCurrentUserQuery } from "../../../../../store/slices/authSlice";
 import { toast } from "react-hot-toast";
 import dynamic from "next/dynamic";
 
@@ -26,20 +27,9 @@ const HeaderSection = ({ name, role, description, domains, profilePic }) => {
     useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [fallbackImage, setFallbackImage] = useState("");
   const auth = useAuth();
   const dispatch = useAppDispatch();
-
-  // Get profile image from localStorage on component mount
-  useEffect(() => {
-    // Use this in client components only
-    if (typeof window !== "undefined") {
-      const savedImage = localStorage.getItem("userProfileImage");
-      if (savedImage) {
-        setFallbackImage(savedImage);
-      }
-    }
-  }, []);
+  const { data: currentUserData } = useGetCurrentUserQuery();
 
   const visibleDomains = domains.slice(0, 3);
   const remainingCount = domains.length - visibleDomains.length;
@@ -79,7 +69,7 @@ const HeaderSection = ({ name, role, description, domains, profilePic }) => {
         });
       }, 300);
 
-      // Upload image to server
+      // Upload image to server (using production for Cloudinary credentials)
       const apiUrl = `${
         process.env.NEXT_PUBLIC_API_URL ||
         "https://mission-jai-ganesh-production.up.railway.app/api"
@@ -221,21 +211,64 @@ const HeaderSection = ({ name, role, description, domains, profilePic }) => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="w-[128px] h-[138px] bg-white rounded-lg p-[5px] relative"
         >
-          <img
-            src={auth.user?.profileImageUrl || fallbackImage || profilePic}
-            className="w-full h-full object-cover object-center rounded-lg"
-            alt="Profile"
-            onError={(e) => {
-              console.error("Profile image failed to load");
-              // Try fallback image from localStorage if available
-              if (fallbackImage && e.target.src !== fallbackImage) {
-                e.target.src = fallbackImage;
-              } else if (e.target.src !== profilePic) {
-                // Otherwise use default profile pic
-                e.target.src = profilePic;
-              }
+          {/* Conditional rendering: show image if available, otherwise show initials */}
+          {(() => {
+            // Check if user explicitly removed the image (profileImageUrl is null in Redux)
+            const hasRemovedImage =
+              auth.user && auth.user.profileImageUrl === null;
+            const imageUrl = auth.user?.profileImageUrl || profilePic;
+
+            // If image was explicitly removed, don't show it even if profilePic prop exists
+            const shouldShowImage = !hasRemovedImage && imageUrl;
+
+            return shouldShowImage ? (
+              <img
+                src={imageUrl}
+                className="w-full h-full object-cover object-center rounded-lg"
+                alt="Profile"
+                onError={(e) => {
+                  console.error("Profile image failed to load");
+                  // Hide image and show initials fallback
+                  e.currentTarget.style.display = "none";
+                  const nextElement = e.currentTarget.nextElementSibling;
+                  if (nextElement) {
+                    nextElement.style.display = "flex";
+                  }
+                }}
+              />
+            ) : null;
+          })()}
+          {/* Text-based initials fallback */}
+          <div
+            className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-2xl rounded-lg"
+            style={{
+              display: (() => {
+                const hasRemovedImage =
+                  auth.user && auth.user.profileImageUrl === null;
+                const imageUrl = auth.user?.profileImageUrl || profilePic;
+                const shouldShowImage = !hasRemovedImage && imageUrl;
+                return shouldShowImage ? "none" : "flex";
+              })(),
             }}
-          />
+          >
+            {(() => {
+              // Use the same logic as ProfileButton
+              const firstName =
+                auth.user?.firstName || currentUserData?.user?.firstName;
+              const lastName =
+                auth.user?.lastName || currentUserData?.user?.lastName;
+
+              if (firstName && lastName) {
+                return `${firstName} ${lastName}`
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")
+                  .toUpperCase()
+                  .slice(0, 2);
+              }
+              return "User";
+            })()}
+          </div>
 
           {/* Camera icon button */}
           <motion.div
@@ -398,7 +431,7 @@ const HeaderSection = ({ name, role, description, domains, profilePic }) => {
         <ProfilePictureModal
           isOpen={isProfilePictureModalOpen}
           onClose={handleCloseProfilePictureModal}
-          profilePic={auth.user?.profileImageUrl || fallbackImage}
+          profilePic={auth.user?.profileImageUrl}
           onImageUpload={handleImageUpload}
           onImageRemove={handleImageRemove}
           isUploading={isUploading}

@@ -29,8 +29,8 @@ interface FeedbackReviewsProps {
 const FeedbackReviews: React.FC<FeedbackReviewsProps> = ({
   className = '',
   reviews = [],
-  averageRating = 4.8,
-  totalReviews = 24,
+  averageRating,
+  totalReviews,
   showAddButton = true,
   onAddReview
 }) => {
@@ -38,42 +38,8 @@ const FeedbackReviews: React.FC<FeedbackReviewsProps> = ({
   const [currentPage, setCurrentPage] = useState(0);
   const reviewsPerPage = 3;
 
-  // Mock data for demonstration
-  const mockReviews: Review[] = reviews.length > 0 ? reviews : [
-    {
-      id: '1',
-      reviewerName: 'Alex Thompson',
-      reviewerTitle: 'CEO',
-      reviewerCompany: 'TechCorp',
-      rating: 5,
-      reviewText: 'John organized our annual conference flawlessly. Exceptional attention to detail and professional execution.',
-      date: 'Dec 2024',
-      verified: true
-    },
-    {
-      id: '2',
-      reviewerName: 'Sarah Johnson',
-      reviewerTitle: 'Event Manager',
-      reviewerCompany: 'InnovateLabs',
-      rating: 5,
-      reviewText: 'Outstanding speaker with deep industry knowledge. The presentation was engaging and provided valuable insights.',
-      date: 'Nov 2024',
-      verified: true
-    },
-    {
-      id: '3',
-      reviewerName: 'Michael Chen',
-      reviewerTitle: 'Marketing Director',
-      reviewerCompany: 'GrowthCo',
-      rating: 4,
-      reviewText: 'Professional and reliable. The event was well-organized and exceeded our expectations.',
-      date: 'Oct 2024',
-      verified: false
-    }
-  ];
-
-  const totalPages = Math.ceil(mockReviews.length / reviewsPerPage);
-  const currentReviews = mockReviews.slice(
+  const totalPages = Math.ceil(reviews.length / reviewsPerPage);
+  const currentReviews = reviews.slice(
     currentPage * reviewsPerPage,
     (currentPage + 1) * reviewsPerPage
   );
@@ -129,13 +95,31 @@ const FeedbackReviews: React.FC<FeedbackReviewsProps> = ({
             {/* Rating Summary */}
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
-                {renderStars(Math.floor(averageRating), 'lg')}
-                <span className="text-lg font-semibold text-gray-900">
-                  {averageRating}/5
-                </span>
+                {reviews.length > 0 ? (
+                  <>
+                    {renderStars(Math.floor(averageRating || 0), 'lg')}
+                    <span className="text-lg font-semibold text-gray-900">
+                      {averageRating}/5
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center space-x-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          className="w-5 h-5 text-gray-300"
+                        />
+                      ))}
+                    </div>
+                    <span className="text-lg font-semibold text-gray-900">
+                      #/5
+                    </span>
+                  </>
+                )}
               </div>
               <span className="text-gray-600">
-                ({totalReviews} reviews)
+                ({reviews.length > 0 ? totalReviews || reviews.length : '#'} reviews)
               </span>
             </div>
           </div>
@@ -165,7 +149,7 @@ const FeedbackReviews: React.FC<FeedbackReviewsProps> = ({
             <h3 className="text-lg font-medium text-gray-900 mb-2">
               No reviews yet
             </h3>
-            <p className="text-gray-600 mb-4">
+            {/* <p className="text-gray-600 mb-4">
               Be the first to share your experience
             </p>
             {showAddButton && (
@@ -176,7 +160,7 @@ const FeedbackReviews: React.FC<FeedbackReviewsProps> = ({
                 <Plus className="w-4 h-4" />
                 <span>Add First Review</span>
               </button>
-            )}
+            )} */}
           </div>
         )}
 

@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import { Play, Facebook, Instagram, Linkedin, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Footer from '@/components/Footer';
 
 // TypeScript interfaces
 interface Testimonial {
@@ -309,7 +308,6 @@ const CombinedTestimonialsFooter = () => {
       </section>
 
       {/* Footer Section */}
-      <Footer />
     </div>
   );
 }

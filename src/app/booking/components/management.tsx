@@ -170,16 +170,18 @@ export default function SpeakerManagementPage({ onTabChange }: { onTabChange?: (
   if (apiLoading || isLoading) {
     return (
       <div className="min-h-screen bg-white">
-        <div className="ml-64 pt-20 p-6">
-          <div className="bg-[#FF6B35]/50 px-6 py-4 rounded-md mb-6">
-            <h1 className="text-2xl font-bold text-black mb-2">Speaker Management</h1>
-            <p className="text-white">Manage your speakers, bookings, and payments in one place</p>
-          </div>
-          
-          <div className="bg-white rounded-xl shadow-sm border border-gray-300 p-6 min-h-[calc(100vh-280px)] flex items-center justify-center">
-            <div className="text-center">
-              <Loader2 className="w-8 h-8 animate-spin text-[#FF6B35] mx-auto mb-4" />
-              <p className="text-gray-600">Loading speaker bookings...</p>
+        <div className="ml-64 pt-20">
+          <div className="p-6">
+            <div className="bg-[#FF6B35]/50 px-6 py-4 rounded-md mb-6">
+              <h1 className="text-2xl font-bold text-black mb-2">Speaker Management</h1>
+              <p className="text-white">Manage your speakers, bookings, and payments in one place</p>
+            </div>
+            
+            <div className="bg-white rounded-xl shadow-sm border border-gray-300 p-6 min-h-[calc(100vh-280px)] flex items-center justify-center">
+              <div className="text-center">
+                <Loader2 className="w-8 h-8 animate-spin text-[#FF6B35] mx-auto mb-4" />
+                <p className="text-gray-600">Loading speaker bookings...</p>
+              </div>
             </div>
           </div>
         </div>
@@ -192,23 +194,25 @@ export default function SpeakerManagementPage({ onTabChange }: { onTabChange?: (
     const errorMessage = (apiError as { data?: { message?: string } })?.data?.message || error || 'Failed to load speaker bookings';
     return (
       <div className="min-h-screen bg-white">
-        <div className="ml-64 pt-20 p-6">
-          <div className="bg-[#FF6B35]/50 px-6 py-4 rounded-md mb-6">
-            <h1 className="text-2xl font-bold text-black mb-2">Speaker Management</h1>
-            <p className="text-white">Manage your speakers, bookings, and payments in one place</p>
-          </div>
-          
-          <div className="bg-white rounded-xl shadow-sm border border-gray-300 p-6 min-h-[calc(100vh-280px)] flex items-center justify-center">
-            <div className="text-center">
-              <AlertCircle className="w-8 h-8 text-red-500 mx-auto mb-4" />
-              <p className="text-red-600 mb-4">{errorMessage}</p>
-              <button
-                onClick={handleRefresh}
-                className="bg-[#FF6B35] text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-[#FF6B35]/90 font-medium mx-auto"
-              >
-                <RefreshCw size={16} />
-                <span>Retry</span>
-              </button>
+        <div className="ml-64 pt-20">
+          <div className="p-6">
+            <div className="bg-[#FF6B35]/50 px-6 py-4 rounded-md mb-6">
+              <h1 className="text-2xl font-bold text-black mb-2">Speaker Management</h1>
+              <p className="text-white">Manage your speakers, bookings, and payments in one place</p>
+            </div>
+            
+            <div className="bg-white rounded-xl shadow-sm border border-gray-300 p-6 min-h-[calc(100vh-280px)] flex items-center justify-center">
+              <div className="text-center">
+                <AlertCircle className="w-8 h-8 text-red-500 mx-auto mb-4" />
+                <p className="text-red-600 mb-4">{errorMessage}</p>
+                <button
+                  onClick={handleRefresh}
+                  className="bg-[#FF6B35] text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-[#FF6B35]/90 font-medium mx-auto"
+                >
+                  <RefreshCw size={16} />
+                  <span>Retry</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -219,9 +223,8 @@ export default function SpeakerManagementPage({ onTabChange }: { onTabChange?: (
   return (
     <div className="min-h-screen bg-white">
       <div className="ml-64 pt-20">
-        
-        {/* Orange Header Card */}
         <div className="p-6">
+          {/* Orange Header Card */}
           <div className="bg-[#FF6B35]/50 px-6 py-4 rounded-md mb-6">
             <h1 className="text-2xl font-bold text-black mb-2">Speaker Management</h1>
             <p className="text-white">Manage your speakers, bookings, and payments in one place</p>

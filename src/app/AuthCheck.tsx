@@ -1,10 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useValidateTokenQuery, useGetCurrentUserQuery } from '@/store/slices/authSlice';
-import { useAuth } from '@/store/hooks';
-import { setAuthSuccess } from '@/store/slices/authSlice';
-import { useAppDispatch } from '@/store/hooks';
+import { useEffect, useState } from "react";
+import {
+  useValidateTokenQuery,
+  useGetCurrentUserQuery,
+} from "@/store/slices/authSlice";
+import { useAuth } from "@/store/hooks";
+import { setAuthSuccess } from "@/store/slices/authSlice";
+import { useAppDispatch } from "@/store/hooks";
 
 /**
  * AuthCheck component that automatically validates the user's token
@@ -13,14 +16,22 @@ import { useAppDispatch } from '@/store/hooks';
 export default function AuthCheck() {
   const dispatch = useAppDispatch();
   const [directApiCalled, setDirectApiCalled] = useState(false);
-  
+
   // Use RTK Query to validate token and get current user
-  const { data: tokenData, isLoading: tokenLoading, isError: tokenError, error: tokenErrorData } = useValidateTokenQuery();
-  const { data: userData, isLoading: userLoading } = useGetCurrentUserQuery(undefined, {
-    // Only fetch user data if token validation was successful
-    skip: !tokenData?.success
-  });
-  
+  const {
+    data: tokenData,
+    isLoading: tokenLoading,
+    isError: tokenError,
+    error: tokenErrorData,
+  } = useValidateTokenQuery();
+  const { data: userData, isLoading: userLoading } = useGetCurrentUserQuery(
+    undefined,
+    {
+      // Only fetch user data if token validation was successful
+      skip: !tokenData?.success,
+    }
+  );
+
   // Get auth state from Redux
   const auth = useAuth();
 
@@ -29,70 +40,80 @@ export default function AuthCheck() {
     const makeDirectApiCall = async () => {
       if (!auth.user && !directApiCalled && !tokenLoading && !userLoading) {
         try {
-          console.log('🔍 Making direct API call to /api/auth/validate...');
+          console.log("🔍 Making direct API call to /api/auth/validate...");
           setDirectApiCalled(true);
-          
-          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://mission-jai-ganesh-production.up.railway.app/api'}/auth/validate`, {
-            method: 'GET',
-            credentials: 'include',
-            headers: {
-              'Content-Type': 'application/json'
+
+          const response = await fetch(
+            `${
+              process.env.NEXT_PUBLIC_API_URL ||
+              "https://mission-jai-ganesh-production.up.railway.app/api"
+            }/auth/validate`,
+            {
+              method: "GET",
+              credentials: "include",
+              headers: {
+                "Content-Type": "application/json",
+              },
             }
-          });
-          
+          );
+
           const data = await response.json();
-          console.log('📡 Direct API validate response:', data);
-          
+          console.log("📡 Direct API validate response:", data);
+
           if (data.success && data.user) {
-            console.log('👑 Direct API user role:', data.user.role);
-            dispatch(setAuthSuccess({ 
-              user: data.user,
-              token: data.tokens?.accessToken 
-            }));
-            
+            console.log("👑 Direct API user role:", data.user.role);
+            dispatch(
+              setAuthSuccess({
+                user: data.user,
+                token: data.tokens?.accessToken,
+              })
+            );
+
             // Note: userRole cookie is set by backend, not frontend to avoid hydration issues
             // The role is stored in Redux state for client-side access
-            
-            console.log('✅ Auth state manually updated with user from direct API call');
+
+            console.log(
+              "✅ Auth state manually updated with user from direct API call"
+            );
           }
         } catch (error) {
-          console.error('❌ Direct API call failed:', error);
+          console.error("❌ Direct API call failed:", error);
         }
       }
     };
-    
+
     makeDirectApiCall();
   }, [auth.user, directApiCalled, tokenLoading, userLoading, dispatch]);
 
   // Debug token validation and user data
   useEffect(() => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('🔄 AuthCheck running...');
-      
+    if (process.env.NODE_ENV === "development") {
+      console.log("🔄 AuthCheck running...");
+
       if (tokenData) {
-        console.log('🔐 Token validation response:', tokenData);
+        console.log("🔐 Token validation response:", tokenData);
         if (tokenData.user) {
-          console.log('👤 User from token:', tokenData.user);
-          console.log('👑 User role from token:', tokenData.user.role);
+          console.log("👤 User from token:", tokenData.user);
+          console.log("👑 User role from token:", tokenData.user.role);
         }
       }
-      
+
       if (userData) {
-        console.log('👤 Current user data:', userData);
+        console.log("👤 Current user data:", userData);
         if (userData.user) {
-          console.log('👑 User role from API:', userData.user.role);
+          console.log("👑 User role from API:", userData.user.role);
         }
       }
-      
+
       if (tokenError) {
-        console.error('❌ Token validation failed:', tokenErrorData);
+        console.error("❌ Token validation failed:", tokenErrorData);
       }
-      
+
       // Log current auth state
-      console.log('🔒 Current auth state:', {
+      console.log("🔒 Current auth state:", {
         isAuthenticated: auth.isAuthenticated,
         user: auth.user,
-        role: auth.user?.role
+        role: auth.user?.role,
       });
     }
   }, [tokenData, userData, tokenError, tokenErrorData, auth]);

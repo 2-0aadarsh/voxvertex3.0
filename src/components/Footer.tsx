@@ -7,76 +7,71 @@ import {
   Twitter,
   Mail,
   MapPin,
+  Phone,
   ArrowRight,
 } from "lucide-react";
 import Link from "next/link";
 
 const Footer: React.FC = () => {
   return (
-    <div>
-      {/* Footer Section */}
-      <footer className="bg-[#FF6B35] text-white">
+    <footer className="bg-[#1A202C] text-white">
         {/* Main Footer Content */}
-        <div className="container mx-auto px-4 py-12 lg:px-8 lg:py-16">
-          {/* Desktop Layout */}
-          <div className="hidden lg:grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-12">
-            {/* Logo and Description Column */}
-            <div className="col-span-1 max-w-sm">
+      <div className="w-full px-8 py-12 lg:px-12 lg:py-16">
+        {/* Company Info Section */}
+        <div className="mb-8">
+          <div className="max-w-sm">
               {/* Logo */}
-              <div className="w-40 h-16 mb-6">
+            <div className="flex items-center mb-4">
+              {/* <div className="w-10 h-10 bg-[#FF6B35] rounded-lg flex items-center justify-center mr-3">
+                <span className="text-white font-bold text-lg">VX</span>
+              </div> */}
+              <span className="text-white font-bold text-4xl">Voxvertex</span>
+              </div>
+
+            <p className="text-white/90 text-lg leading-relaxed mb-6">
+              Creating a world where every great event begins with a trusted
+              partnership.
+            </p>
+
+            {/* Contact Information */}
+            <div className="space-y-3">
+              <div className="flex items-start space-x-3">
+                <MapPin className="w-4 h-4 text-[#FF6B35] mt-1 flex-shrink-0" />
+                <p className="text-white/90 text-lg">
+                  C-182, Swarn Jayanti Puram, Ghaziabad (201013)
+                </p>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Mail className="w-4 h-4 text-[#FF6B35] flex-shrink-0" />
                 <a
-                  href="/home"
-                  className="block hover:opacity-80 transition-opacity duration-300"
+                  href="mailto:info@voxvertex.com"
+                  className="text-white/90 text-lg hover:text-white transition-colors"
                 >
-                  <img
-                    src="/Voxvertex.png"
-                    alt="Voxvertex"
-                    className="w-full h-full object-contain"
-                  />
+                  info@voxvertex.com
                 </a>
               </div>
-
-              <p className="text-white text-sm leading-relaxed mb-8">
-                Empowering connections between guest lecturers and event
-                organizers to create transformative events.
-              </p>
-
-              {/* Newsletter Subscription */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-white">
-                  Subscribe Our Newsletter
-                </h3>
-                <div className="relative max-w-md ">
-                  <input
-                    type="email"
-                    placeholder="Enter your email"
-                    className="w-full px-6 py-3 pr-32 text-gray-900 text-base bg-white rounded-full  border border-gray-300 outline-none placeholder-gray-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition-all duration-300"
-                  />
-                  <button className="absolute right-2 top-2 bottom-2 px-6 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-full  shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2">
-                    Submit <ArrowRight className="w-4 h-4" />
-                  </button>
                 </div>
               </div>
             </div>
 
-            {/* Navigation Column */}
-            <div className="col-span-1">
-              <h3 className="text-lg font-semibold mb-6 text-white border-b border-white pb-2">
-                NAVIGATION
+        {/* Navigation Sections - 2x2 Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-12">
+          {/* Platform Column */}
+          <div className="space-y-4">
+            <h3 className="text-[#FF6B35] font-bold text-lg uppercase tracking-wide">
+              Platform
               </h3>
-              <ul className="space-y-3">
+            <ul className="space-y-2">
                 {[
                   { href: "/home", label: "Home" },
-                  { href: "/events_dashboard", label: "Events" },
-                  { href: "#", label: "Blogs" },
-                  { href: "/about", label: "About" },
-                  { href: "/pricing", label: "Pricing" },
-                  { href: "#", label: "Contact" },
+                { href: "/events_dashboard", label: "Browse Events" },
+                { href: "/speakers", label: "Browse Speakers" },
+                { href: "/pricing", label: "Pricing Plans" },
                 ].map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-white hover:text-gray-200 text-sm transition-colors duration-300 hover:translate-x-1 transform block"
+                    className="text-white/90 hover:text-white hover:font-bold text-lg transition-all duration-300"
                     >
                       {item.label}
                     </Link>
@@ -85,22 +80,21 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Support Column */}
-            <div className="col-span-1">
-              <h3 className="text-lg font-semibold mb-6 text-white border-b border-white pb-2">
-                SUPPORT
+          {/* Resources Column */}
+          <div className="space-y-4">
+            <h3 className="text-[#FF6B35] font-bold text-lg uppercase tracking-wide">
+              Resources
               </h3>
-              <ul className="space-y-3">
-                {[
-                  { href: "/faq", label: "FAQs" },
-                  { href: "#", label: "Help Center" },
-                  { href: "/terms", label: "Terms & Conditions" },
-                  { href: "/privacy_policy", label: "Privacy Policy" },
+            <ul className="space-y-2">
+              {[
+                { href: "#", label: "Blog" },
+                { href: "#", label: "Case Studies" },
+                { href: "#", label: "Event Guides" },
                 ].map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-white hover:text-gray-200 text-sm transition-colors duration-300 hover:translate-x-1 transform block"
+                    className="text-white/90 hover:text-white hover:font-bold text-lg transition-all duration-300"
                     >
                       {item.label}
                     </Link>
@@ -109,119 +103,22 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Get in Touch Column */}
-            <div className="col-span-1">
-              <h3 className="text-lg font-semibold mb-6 text-white border-b border-white pb-2">
-                GET IN TOUCH
-              </h3>
+          {/* Company Column */}
               <div className="space-y-4">
-                <div className="flex items-start gap-3 group">
-                  <Mail className="w-5 h-5 text-white flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300" />
-                  <span className="text-white text-sm group-hover:text-white transition-colors duration-300">
-                    info@voxvertex.com
-                  </span>
-                </div>
-                <div className="flex items-start gap-3 group">
-                  <MapPin className="w-5 h-5 text-white flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300" />
-                  <span className="text-white text-sm leading-relaxed group-hover:text-white transition-colors duration-300">
-                    C-182, IInd Floor,
-                    <br />
-                    Swarn Jayanti Puram,
-                    <br />
-                    Ghaziabad (201013)
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Follow Us Column */}
-            <div className="col-span-1">
-              <h3 className="text-lg font-semibold mb-6 text-white border-b border-white pb-2">
-                FOLLOW US
-              </h3>
-              <div className="flex gap-4">
-                {[
-                  { icon: Instagram, href: "https://www.instagram.com/vox_vertex/" },
-                  { icon: Linkedin, href: "https://www.linkedin.com/company/voxvertex/" },
-                  { icon: Twitter, href: "https://x.com/voxvertex" },
-                ].map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group w-12 h-12 bg-white/20 hover:bg-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                  >
-                    <social.icon className="w-5 h-5 text-white group-hover:text-black transition-colors duration-300" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile Layout */}
-          <div className="lg:hidden">
-            {/* Top Row - 2 boxes side by side */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              {/* Left Box - Logo and Description */}
-              <div className="space-y-6">
-                {/* Logo */}
-                <div className="w-32 h-12">
-                  <a
-                    href="/home"
-                    className="block hover:opacity-80 transition-opacity duration-300"
-                  >
-                    <img
-                      src="/Voxvertex.png"
-                      alt="Voxvertex"
-                      className="w-full h-full object-contain"
-                    />
-                  </a>
-                </div>
-
-                <p className="text-white text-sm leading-relaxed">
-                  Empowering connections between guest lecturers and event
-                  organizers to create transformative events.
-                </p>
-
-                {/* Newsletter Subscription */}
-                <div className="space-y-3">
-                  <h3 className="text-base font-semibold text-white">
-                    Subscribe Our Newsletter
-                  </h3>
-                  <div className="relative">
-                    <input
-                      type="email"
-                      placeholder="Enter your email"
-                      className="w-full px-4 py-3 pr-28 text-gray-900 text-sm bg-white rounded-lg border border-gray-300 outline-none placeholder-gray-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition-all duration-300"
-                    />
-                    <button className="absolute right-1 top-1 bottom-1 px-4 bg-orange-500 hover:bg-orange-600 text-white text-xs font-medium rounded-md shadow-lg hover:shadow-xl transition-all duration-300">
-                      Submit
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Box - Navigation, Support, Get in Touch */}
-              <div className="grid grid-cols-3 gap-4">
-                {/* Navigation Column */}
-                <div className="space-y-3">
-                  <h3 className="text-sm font-semibold text-white border-b border-white pb-2">
-                    NAVIGATION
+            <h3 className="text-[#FF6B35] font-bold text-lg uppercase tracking-wide">
+              Company
                   </h3>
                   <ul className="space-y-2">
                     {[
-                      { href: "/home", label: "Home" },
-                      { href: "/events_dashboard", label: "Events" },
-                      { href: "#", label: "Blogs" },
-                      { href: "/about", label: "About" },
-                      { href: "/pricing", label: "Pricing" },
+                { href: "/about", label: "About Us" },
+                { href: "#", label: "Careers" },
                       { href: "#", label: "Contact" },
+                { href: "#", label: "Partners" },
                     ].map((item) => (
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="text-white hover:text-gray-200 text-xs transition-colors duration-300 block truncate"
+                    className="text-white/90 hover:text-white hover:font-bold text-lg transition-all duration-300"
                         >
                           {item.label}
                         </Link>
@@ -230,63 +127,84 @@ const Footer: React.FC = () => {
                   </ul>
                 </div>
 
-                {/* Support Column */}
-                <div className="space-y-3">
-                  <h3 className="text-sm font-semibold text-white border-b border-white pb-2">
-                    SUPPORT
+          {/* Legal & Support Column */}
+          <div className="space-y-4">
+            <h3 className="text-[#FF6B35] font-bold text-lg uppercase tracking-wide">
+              Legal & Support
                   </h3>
                   <ul className="space-y-2">
                     {[
-                      { href: "/faq", label: "FAQs" },
-                      { href: "#", label: "Help Center" },
-                      { href: "/terms", label: "Terms & Conditions" },
-                      { href: "/privacy_policy", label: "Privacy Policy" },
+                { href: "/terms", label: "Terms and Conditions" },
+                { href: "/privacy_policy", label: "Privacy" },
+                { href: "#", label: "Help Centre" },
+                { href: "/faq", label: "FAQ" },
                     ].map((item) => (
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="text-white hover:text-gray-200 text-xs transition-colors duration-300 block truncate"
+                    className="text-white/90 hover:text-white hover:font-bold text-lg transition-all duration-300"
                         >
                           {item.label}
                         </Link>
                       </li>
                     ))}
                   </ul>
+          </div>
                 </div>
 
-                {/* Get in Touch Column */}
-                <div className="space-y-3">
-                  <h3 className="text-sm font-semibold text-white border-b border-white pb-2">
-                    GET IN TOUCH
+        {/* Stay Connected Section */}
+        <div className="mt-12 pt-12 pb-12 border-t border-white/20">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+            <div className="flex-1 max-w-2xl">
+              <h3 className="text-white font-bold text-xl mb-4">
+                Stay Connected
                   </h3>
-                  <div className="space-y-2">
-                    <div className="flex items-start gap-2">
-                      <Mail className="w-3 h-3 text-white flex-shrink-0 mt-0.5" />
-                      <span className="text-white text-xs break-words">
-                        info@voxvertex.com
-                      </span>
+              <p className="text-white/90 text-lg leading-relaxed">
+                Get the latest updates on event trends, platform features, and
+                exclusive partnership
+                <br />
+                opportunities.
+              </p>
                     </div>
-                    <div className="flex items-start gap-2">
-                      <MapPin className="w-3 h-3 text-white flex-shrink-0 mt-0.5" />
-                      <span className="text-white text-xs leading-tight">
-                        C-182, IInd Floor, Swarn Jayanti Puram, Ghaziabad
-                        (201013)
-                      </span>
-                    </div>
+            <div className="flex flex-row gap-3 lg:ml-8">
+              <input
+                type="email"
+                placeholder="Enter your email to Subscribe Newsletter"
+                className="w-full sm:w-[36rem] lg:w-[40rem] px-8 py-4 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#FF6B35] transition-colors text-lg"
+              />
+              <button className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white px-10 py-4 rounded-lg font-medium flex items-center justify-center transition-colors whitespace-nowrap text-lg">
+                Subscribe
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Follow Us Section */}
-            <div className="pt-6">
-              <h3 className="text-sm font-semibold mb-4 text-white">
-                FOLLOW US
-              </h3>
-              <div className="flex gap-3">
-                {[
-                  { icon: Instagram, href: "https://www.instagram.com/vox_vertex/" },
-                  { icon: Linkedin, href: "https://www.linkedin.com/company/voxvertex/" },
+      {/* Bottom Section */}
+      <div className="bg-[#0F1419] border-t border-white/20 py-16">
+        <div className="w-full px-8">
+          <div className="flex flex-col lg:flex-row justify-between items-center space-y-6 lg:space-y-0">
+            {/* Copyright */}
+            <p className="text-white/90 text-lg">
+              © 2025 Voxvertex Solutions. All rights reserved.
+            </p>
+
+            {/* Social Media and Policy Links */}
+            <div className="flex flex-col lg:flex-row items-center space-y-4 lg:space-y-0 lg:space-x-12">
+              {/* Social Media */}
+              <div className="flex items-center space-x-4">
+                <span className="text-white/90 text-lg">Follow Us:</span>
+                <div className="flex space-x-4">
+                  {[
+                    {
+                      icon: Instagram,
+                      href: "https://www.instagram.com/vox_vertex/",
+                    },
+                    {
+                      icon: Linkedin,
+                      href: "https://www.linkedin.com/company/voxvertex/",
+                    },
                   { icon: Twitter, href: "https://x.com/voxvertex" },
                 ].map((social, index) => (
                   <a
@@ -294,26 +212,28 @@ const Footer: React.FC = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group w-10 h-10 bg-white/20 hover:bg-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
+                      className="w-10 h-10 bg-white/10 hover:bg-[#FF6B35] rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
                   >
-                    <social.icon className="w-4 h-4 text-white group-hover:text-black transition-colors duration-300" />
+                      <social.icon className="w-5 h-5 text-white" />
                   </a>
                 ))}
               </div>
             </div>
+
+              {/* Policy Links */}
+              <div className="flex space-x-6">
+                <Link
+                  href="#"
+                  className="text-white/90 hover:text-white hover:font-bold text-lg transition-all duration-300"
+                >
+                  Cookie Policy
+                </Link>
+              </div>
           </div>
         </div>
-
-        {/* Bottom Copyright Bar */}
-        <div className="border-t border-white py-6 bg-[#FF6B35]">
-          <div className="container mx-auto px-4">
-            <p className="text-center text-white text-sm">
-              Copyright © 2024 Voxvertex Solutions. All rights reserved.
-            </p>
           </div>
         </div>
       </footer>
-    </div>
   );
 };
 

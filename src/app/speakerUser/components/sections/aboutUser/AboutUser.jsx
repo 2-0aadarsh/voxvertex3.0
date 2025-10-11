@@ -72,7 +72,7 @@ const AboutUser = memo(() => {
     role: "Event Speaker",
     description:
       "Experienced speaker with expertise in various domains. Passionate about sharing knowledge and inspiring audiences.",
-    profilePic: "/profile.png",
+    profilePic: user.profileImageUrl || user.profileImage?.url || null,
     domains: ["Public Speaking", "Leadership", "Communication"],
     stats: [
       { icon: EventIcon, value: "0", label: "Total Bookings" },

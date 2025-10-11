@@ -201,6 +201,46 @@ class UserService {
   }
   
   /**
+   * Remove user profile image
+   */
+  async removeProfileImage(userId) {
+    try {
+      console.log(`🗑️ Removing profile image for user ${userId}`);
+      
+      // First, get the user to retrieve cloudinaryPublicId
+      const user = await EnhancedUser.findById(userId);
+      
+      if (!user) {
+        throw new Error('User not found');
+      }
+      
+      // If user has a cloudinaryPublicId, we need to delete from Cloudinary
+      const cloudinaryPublicId = user.cloudinaryPublicId;
+      
+      // Update database first (set both fields to null)
+      const updatedUser = await EnhancedUser.findByIdAndUpdate(
+        userId,
+        {
+          profileImageUrl: null,
+          cloudinaryPublicId: null
+        },
+        { new: true }
+      ).select('-password');
+      
+      console.log(`✅ Profile image fields set to null in database for user ${userId}`);
+      
+      // Return the Cloudinary public ID so the controller can delete it
+      // We return both the updated user and the cloudinaryPublicId
+      return {
+        user: updatedUser,
+        cloudinaryPublicId: cloudinaryPublicId || null
+      };
+    } catch (error) {
+      throw new Error(`Failed to remove profile image: ${error.message}`);
+    }
+  }
+  
+  /**
    * Verify user credentials for login
    */
   async verifyCredentials(email, password) {

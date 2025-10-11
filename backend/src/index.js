@@ -204,4 +204,5 @@ server.listen(PORT, () => {
     startReservationCleanupJob();
     startSubscriptionCleanupJob();
     dbConnect();
+    connectCloudinary();
 });

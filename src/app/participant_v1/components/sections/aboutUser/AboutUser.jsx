@@ -55,7 +55,7 @@ const AboutUser = () => {
     role: "Participant",
     description:
       "Passionate about attending industry events, networking with professionals, and staying updated with the latest trends.",
-    profilePic: "/profile.png",
+    profilePic: user.profileImageUrl || user.profileImage?.url || null,
     domains: [
       "Professional Networking",
       "Industry Events",

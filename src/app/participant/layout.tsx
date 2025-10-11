@@ -11,8 +11,8 @@ import AboutUser from "./components/sections/aboutUser/AboutUser"
 import Post from "../newuser/components/sections/posts/Posts"
 import WorkExperience from "../newuser/components/sections/workExperience/WorkExperience"
 import Education from "../newuser/components/sections/education/Education"
-import AwardsAndCertifications from "../newuser/components/sections/awardsAndCertifications/AwardsAndCertifications"
-import FeaturedVideos from "../newuser/components/sections/featuredVideos/FeaturedVideos"
+// import AwardsAndCertifications from "../newuser/components/sections/awardsAndCertifications/AwardsAndCertifications"
+// import FeaturedVideos from "../newuser/components/sections/featuredVideos/FeaturedVideos"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,8 +63,8 @@ export default function ParticipantLayout({
             <Post />
             <WorkExperience />
             <Education />
-            <AwardsAndCertifications />
-            <FeaturedVideos />
+            {/* <AwardsAndCertifications />
+            <FeaturedVideos /> */}
           </main>) : (
             <div className="min-h-screen">
               {/* {children} */}

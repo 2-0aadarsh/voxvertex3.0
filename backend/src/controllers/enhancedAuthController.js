@@ -359,6 +359,50 @@ export const updateProfileImage = async (req, res) => {
 };
 
 /**
+ * Remove profile image
+ * @route DELETE /api/auth/profile/image
+ */
+export const removeProfileImage = async (req, res) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Not authenticated'
+      });
+    }
+    
+    console.log('🗑️ Received request to remove profile image for user:', req.user._id);
+    
+    // Remove profile image from database and get cloudinaryPublicId
+    const { user, cloudinaryPublicId } = await UserService.removeProfileImage(req.user._id);
+    
+    // If there was a Cloudinary image, delete it from Cloudinary
+    if (cloudinaryPublicId) {
+      try {
+        console.log('☁️ Deleting image from Cloudinary:', cloudinaryPublicId);
+        await cloudinary.uploader.destroy(cloudinaryPublicId);
+        console.log('✅ Image deleted from Cloudinary successfully');
+      } catch (cloudinaryError) {
+        // Log the error but don't fail the request since DB is already updated
+        console.error('⚠️ Failed to delete from Cloudinary (non-critical):', cloudinaryError);
+      }
+    }
+    
+    return res.status(200).json({
+      success: true,
+      message: 'Profile image removed successfully',
+      user
+    });
+  } catch (error) {
+    console.error('Remove profile image error:', error);
+    return res.status(400).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+/**
  * Complete signup process (for role-specific data)
  * @route POST /api/auth/complete-signup
  */
