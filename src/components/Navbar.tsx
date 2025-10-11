@@ -227,22 +227,11 @@ const Navbar: React.FC<NavbarProps> = ({
                   placeholder="Search Speaker"
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full pl-10 pr-10 py-2.5 border border-[#FF6B35]/70 rounded-full focus:ring-2 focus:ring-[#FF6B35] focus:border-[#FF6B35] focus:outline-none focus:ring-offset-0 text-sm bg-white"
-                  style={{
-                    boxShadow: 'none',
-                  }}
-                  onFocus={(e) => {
-                    e.target.style.boxShadow = '0 0 0 2px rgba(255, 107, 53, 0.5)';
-                    e.target.style.borderColor = '#FF6B35';
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.boxShadow = 'none';
-                    e.target.style.borderColor = 'rgba(255, 107, 53, 0.7)';
-                  }}
+                  className="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-full focus:border-gray-400 focus:outline-none text-sm bg-white transition-colors"
                 />
                 <button 
                   type="submit"
-                  className="absolute right-3 top-0 bottom-0 m-auto hover:opacity-70 transition-opacity"
+                  className="absolute right-3 top-0 bottom-0 m-auto text-gray-400 hover:text-gray-600 transition-colors"
                 >
                   <img 
                     src="/vector1.png" 
@@ -301,19 +290,19 @@ const Navbar: React.FC<NavbarProps> = ({
           <nav className="flex items-center space-x-8 ml-auto">
             <button 
               onClick={() => router.push('/about')}
-              className="hidden md:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105"
+              className="hidden md:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105 cursor-pointer"
             >
               About
             </button>
             <button 
               onClick={() => router.push('/speakers')}
-              className="hidden md:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105"
+              className="hidden md:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105 cursor-pointer"
             >
               Speaker
             </button>
             <button 
               onClick={() => router.push('/events_dashboard')}
-              className="hidden md:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105"
+              className="hidden md:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105 cursor-pointer"
             >
               Events
             </button>
@@ -405,7 +394,7 @@ const Navbar: React.FC<NavbarProps> = ({
             ) : (
               <button 
                 onClick={() => window.location.href = '/signup/login'}
-                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-medium text-sm transition-colors"
+                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-medium text-sm transition-colors cursor-pointer"
               >
                 Login
               </button>

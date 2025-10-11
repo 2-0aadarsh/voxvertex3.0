@@ -305,7 +305,7 @@ export default function LoginPage() {
                   onClick={() => {
                     router.push('/signup')
                   }}
-                  className="text-blue-600 hover:text-blue-800 font-medium underline transition-colors"
+                  className="cursor-pointer text-blue-600 hover:text-blue-800 font-medium underline transition-colors"
                 >
                   Sign Up
                 </button>
