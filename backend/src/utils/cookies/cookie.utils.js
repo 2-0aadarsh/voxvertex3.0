@@ -15,7 +15,8 @@ const getCookieConfig = (maxAge) => ({
   sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
   maxAge,
   path: '/',
-  domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+  // DO NOT set domain for cross-origin cookies - let browser handle it
+  // domain: isProd ? process.env.COOKIE_DOMAIN : undefined
 });
 
 /**
@@ -34,7 +35,7 @@ export const setAccessTokenCookie = (res, token) => {
   console.log('🍪 Setting access token cookie with config:', { 
     secure: isHttps, 
     sameSite: isProd ? "none" : "lax",
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    domain: 'none (cross-origin)'
   });
   
   res.cookie("accessToken", token, {
@@ -43,7 +44,7 @@ export const setAccessTokenCookie = (res, token) => {
     sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge,
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   });
 };
 
@@ -55,7 +56,7 @@ export const setUserRoleCookie = (res, role) => {
   console.log('🍪 Setting user role cookie with config:', { 
     secure: isHttps, 
     sameSite: isProd ? "none" : "lax",
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    domain: 'none (cross-origin)'
   });
   
   res.cookie("userRole", role, {
@@ -64,7 +65,7 @@ export const setUserRoleCookie = (res, role) => {
     sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge,
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   });
 };
 
@@ -98,7 +99,7 @@ export const clearAuthCookies = (res) => {
     secure: isHttps, // true in production (HTTPS required)
     sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   };
   
   // Clear backend cookies
@@ -108,7 +109,7 @@ export const clearAuthCookies = (res) => {
     secure: isHttps,
     sameSite: isProd ? "none" : "lax",
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   });
   res.clearCookie("refreshToken", clearConfig);
   
@@ -117,7 +118,7 @@ export const clearAuthCookies = (res) => {
     secure: isHttps,
     sameSite: isProd ? "none" : "lax",
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   };
   
   console.log('🍪 Clearing frontend cookies: token, userRole');
@@ -136,7 +137,7 @@ export const setUserPreferenceCookie = (res, preferences) => {
     sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   });
 };
 
@@ -149,7 +150,7 @@ export const setThemeCookie = (res, theme) => {
     sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
     path: '/',
-    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    // DO NOT set domain for cross-origin cookies
   });
 };
 
