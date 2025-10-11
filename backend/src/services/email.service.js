@@ -2,6 +2,7 @@ import "dotenv/config"
 
 import transporter from '../configs/nodemailer.config.js';
 import resend from '../configs/resend.config.js';
+import brevoApi from '../configs/brevo.config.js';
 import { contactUsEmailTemplate, emailTemplate, passwordResetEmailTemplate, passwordResetLinkTemplate, passwordResetOTPTemplate, passwordChangedTemplate, eventRegistrationConfirmationTemplate } from '../utils/emails/emailTemplate.js';
 
 // Get email provider from environment
@@ -10,8 +11,28 @@ const EMAIL_PROVIDER = process.env.EMAIL_PROVIDER || 'nodemailer';
 console.log(`📧 Email Provider: ${EMAIL_PROVIDER}`);
 
 // Helper function to send email using the configured provider
-const sendEmail = async (to, subject, htmlContent, from = 'Voxvertex <onboarding@resend.dev>') => {
-  if (EMAIL_PROVIDER === 'resend') {
+const sendEmail = async (to, subject, htmlContent, from = 'Voxvertex <aadarsh0811@gmail.com>') => {
+  if (EMAIL_PROVIDER === 'brevo') {
+    try {
+      // Extract email and name from 'from' field
+      const fromMatch = from.match(/^(.+?)\s*<(.+?)>$/);
+      const fromName = fromMatch ? fromMatch[1].trim() : 'Voxvertex';
+      const fromEmail = fromMatch ? fromMatch[2] : 'noreply@voxvertex.com';
+
+      const sendSmtpEmail = new (await import('@sendinblue/client')).SendSmtpEmail();
+      sendSmtpEmail.subject = subject;
+      sendSmtpEmail.htmlContent = htmlContent;
+      sendSmtpEmail.sender = { name: fromName, email: fromEmail };
+      sendSmtpEmail.to = [{ email: to }];
+
+      const data = await brevoApi.sendTransacEmail(sendSmtpEmail);
+      console.log(`✅ Email sent via Brevo: ${data.body.messageId}`);
+      return { messageId: data.body.messageId };
+    } catch (error) {
+      console.error('❌ Brevo email error:', error);
+      throw error;
+    }
+  } else if (EMAIL_PROVIDER === 'resend') {
     try {
       const { data, error } = await resend.emails.send({
         from: from,
