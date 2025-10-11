@@ -33,6 +33,7 @@
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "razorpay": "^2.9.6",
+    "resend": "^6.1.2",
     "socket.io": "^4.8.1",
     "twilio": "^5.9.0",
     "uuid": "^13.0.0",

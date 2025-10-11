@@ -1,7 +1,54 @@
 import "dotenv/config"
 
 import transporter from '../configs/nodemailer.config.js';
+import resend from '../configs/resend.config.js';
 import { contactUsEmailTemplate, emailTemplate, passwordResetEmailTemplate, passwordResetLinkTemplate, passwordResetOTPTemplate, passwordChangedTemplate, eventRegistrationConfirmationTemplate } from '../utils/emails/emailTemplate.js';
+
+// Get email provider from environment
+const EMAIL_PROVIDER = process.env.EMAIL_PROVIDER || 'nodemailer';
+
+console.log(`📧 Email Provider: ${EMAIL_PROVIDER}`);
+
+// Helper function to send email using the configured provider
+const sendEmail = async (to, subject, htmlContent, from = 'Voxvertex <onboarding@resend.dev>') => {
+  if (EMAIL_PROVIDER === 'resend') {
+    try {
+      const { data, error } = await resend.emails.send({
+        from: from,
+        to: to,
+        subject: subject,
+        html: htmlContent,
+      });
+
+      if (error) {
+        throw new Error(`Resend error: ${error.message}`);
+      }
+
+      console.log(`✅ Email sent via Resend: ${data.id}`);
+      return { messageId: data.id };
+    } catch (error) {
+      console.error('❌ Resend email error:', error);
+      throw error;
+    }
+  } else {
+    // Use nodemailer (default)
+    try {
+      const mailOptions = {
+        from: from,
+        to: to,
+        subject: subject,
+        html: htmlContent,
+      };
+
+      const info = await transporter.sendMail(mailOptions);
+      console.log(`✅ Email sent via Nodemailer: ${info.messageId}`);
+      return info;
+    } catch (error) {
+      console.error('❌ Nodemailer email error:', error);
+      throw error;
+    }
+  }
+};
 
 const sendEmailVerification = async (to, subject, htmlContent) => {
   try {
@@ -10,19 +57,11 @@ const sendEmailVerification = async (to, subject, htmlContent) => {
       .replace('[User]', htmlContent.username) // Insert User Name
       .replace('[Your App Name]', htmlContent.appName); // Insert App Name
 
-    // Mail options
-    const mailOptions = {
-      from: 'Voxvertex <noreply@voxvertex.com>', // Valid sender address
-      to: to, // Recipient
-      subject: subject, // Subject line
-      html: emailHtml, // Email body (HTML format)
-    };
-
-    // Send email
-    const info = await transporter.sendMail(mailOptions);
+    // Send email using the configured provider
+    const info = await sendEmail(to, subject, emailHtml);
     return info;
   } catch (error) {
-    console.error('Error sending email:', error);
+    console.error('Error sending email verification:', error);
     throw error;
   }
 };
@@ -37,17 +76,11 @@ const sendForgetPassword = async(to, subject, emailContent) => {
       .replaceAll('[User]', emailContent.username)
       .replaceAll('[Your App Name]', emailContent.appName);
 
-    const mailOptions = {
-      from: 'Voxvertex <noreply@voxvertex.com>',
-      to,
-      subject,
-      html: emailHtml,
-    };
-
-    const info = await transporter.sendMail(mailOptions);
+    // Send email using the configured provider
+    const info = await sendEmail(to, subject, emailHtml);
     return info;
   } catch (error) {
-    console.error('Error sending email:', error);
+    console.error('Error sending forget password email:', error);
     throw error;
   }
 };
@@ -60,17 +93,13 @@ const sendContactUsMail = async (userData) => {
     // Generate HTML template
     const emailHtml = contactUsEmailTemplate(name, email, message);
 
-    // Mail options
-    const mailOptions = {
-      from: `"Voxvertex Contact" <noreply@voxvertex.com>`,
-      to: "aadarsh0811@gmail.com", // 🔥 Admin email (replace with real admin email)
-      subject: `New Contact Us Message `,
-      replyTo: email, // allows admin to reply directly to user
-      html: emailHtml,
-    };
-
-    // Send email
-    const info = await transporter.sendMail(mailOptions);
+    // Send email using the configured provider
+    const info = await sendEmail(
+      "aadarsh0811@gmail.com", // Admin email
+      "New Contact Us Message",
+      emailHtml,
+      `"Voxvertex Contact" <onboarding@resend.dev>`
+    );
     return info;
   } catch (error) {
     console.error("Error sending Contact Us email:", error);
@@ -96,16 +125,10 @@ const sendPasswordResetOTP = async (to, subject, emailContent) => {
         .replaceAll('[Your App Name]', emailContent.appName);
     }
 
-    const mailOptions = {
-      from: 'Voxvertex <noreply@voxvertex.com>',
-      to,
-      subject,
-      html: emailHtml,
-    };
-
-    console.log('📤 Mail options prepared:', { to, subject, from: mailOptions.from });
+    console.log('📤 Preparing to send password reset email...');
     
-    const info = await transporter.sendMail(mailOptions);
+    // Send email using the configured provider
+    const info = await sendEmail(to, subject, emailHtml);
     console.log('✅ Password reset email sent successfully:', info.messageId);
     return info;
   } catch (error) {
@@ -121,14 +144,8 @@ const sendPasswordChangedConfirmation = async (to, subject, emailContent) => {
       .replaceAll('[User]', emailContent.username)
       .replaceAll('[Date]', emailContent.date);
 
-    const mailOptions = {
-      from: 'Voxvertex <noreply@voxvertex.com>',
-      to,
-      subject,
-      html: emailHtml,
-    };
-
-    const info = await transporter.sendMail(mailOptions);
+    // Send email using the configured provider
+    const info = await sendEmail(to, subject, emailHtml);
     return info;
   } catch (error) {
     console.error('Error sending password changed confirmation email:', error);
@@ -147,16 +164,10 @@ const sendEventRegistrationConfirmation = async (to, subject, eventData, ticketD
     const emailHtml = eventRegistrationConfirmationTemplate(eventData, ticketData, userData);
     console.log('📧 Email HTML generated, length:', emailHtml.length);
 
-    const mailOptions = {
-      from: 'Voxvertex <noreply@voxvertex.com>',
-      to,
-      subject,
-      html: emailHtml,
-    };
-
-    console.log('📤 Mail options prepared:', { to, subject, from: mailOptions.from });
+    console.log('📤 Preparing to send event registration confirmation email...');
     
-    const info = await transporter.sendMail(mailOptions);
+    // Send email using the configured provider
+    const info = await sendEmail(to, subject, emailHtml);
     console.log('✅ Event registration confirmation email sent successfully:', info.messageId);
     return info;
   } catch (error) {
