@@ -1,17 +1,21 @@
 import 'dotenv/config';
 
-const isProd = process.env.NODE_ENV === "production";
+// Detect production environment
+const isProd = process.env.NODE_ENV === 'production';
+const isHttps = process.env.NODE_ENV === 'production';
+
+console.log('🍪 Cookie Environment:', { isProd, isHttps, nodeEnv: process.env.NODE_ENV });
 
 /**
  * Cookie configuration for different environments
  */
 const getCookieConfig = (maxAge) => ({
   httpOnly: true,
-  secure: false, // Set to isProd in production
-  sameSite: "lax", // Set to isProd ? "none" : "lax" in production
+  secure: isHttps, // true in production (HTTPS required)
+  sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
   maxAge,
   path: '/',
-  // domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+  domain: isProd ? process.env.COOKIE_DOMAIN : undefined
 });
 
 /**
@@ -27,12 +31,19 @@ export const setRefreshTokenCookie = (res, token) => {
  */
 export const setAccessTokenCookie = (res, token) => {
   const maxAge = 15 * 60 * 1000; // 15 minutes
+  console.log('🍪 Setting access token cookie with config:', { 
+    secure: isHttps, 
+    sameSite: isProd ? "none" : "lax",
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+  });
+  
   res.cookie("accessToken", token, {
     httpOnly: false, // Allow JavaScript access for Socket.IO
-    secure: false, // Set to isProd in production
-    sameSite: "lax", // Set to isProd ? "none" : "lax" in production
+    secure: isHttps, // true in production (HTTPS required)
+    sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge,
     path: '/',
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   });
 };
 
@@ -41,12 +52,19 @@ export const setAccessTokenCookie = (res, token) => {
  */
 export const setUserRoleCookie = (res, role) => {
   const maxAge = 24 * 60 * 60 * 1000; // 24 hours
+  console.log('🍪 Setting user role cookie with config:', { 
+    secure: isHttps, 
+    sameSite: isProd ? "none" : "lax",
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+  });
+  
   res.cookie("userRole", role, {
     httpOnly: false, // Allow client-side access
-    secure: false, // Set to isProd in production
-    sameSite: "lax", // Set to isProd ? "none" : "lax" in production
+    secure: isHttps, // true in production (HTTPS required)
+    sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge,
     path: '/',
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   });
 };
 
@@ -77,27 +95,29 @@ export const clearAuthCookies = (res) => {
   
   const clearConfig = {
     httpOnly: true,
-    secure: false, // Set to isProd in production
-    sameSite: "lax", // Set to isProd ? "none" : "lax" in production
+    secure: isHttps, // true in production (HTTPS required)
+    sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     path: '/',
-    // domain: isProd ? process.env.COOKIE_DOMAIN : undefined
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   };
   
   // Clear backend cookies
   console.log('🍪 Clearing backend cookies: accessToken, refreshToken');
   res.clearCookie("accessToken", {
     httpOnly: false, // Match the setting used when setting the cookie
-    secure: false,
-    sameSite: "lax",
+    secure: isHttps,
+    sameSite: isProd ? "none" : "lax",
     path: '/',
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   });
   res.clearCookie("refreshToken", clearConfig);
   
   // Clear frontend cookies (non-httpOnly)
   const frontendClearConfig = {
-    secure: false,
-    sameSite: "lax",
+    secure: isHttps,
+    sameSite: isProd ? "none" : "lax",
     path: '/',
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   };
   
   console.log('🍪 Clearing frontend cookies: token, userRole');
@@ -112,10 +132,11 @@ export const clearAuthCookies = (res) => {
  */
 export const setUserPreferenceCookie = (res, preferences) => {
   res.cookie("userPreferences", JSON.stringify(preferences), {
-    secure: isProd,
-    sameSite: isProd ? "none" : "lax",
+    secure: isHttps, // true in production (HTTPS required)
+    sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
-    path: '/'
+    path: '/',
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   });
 };
 
@@ -124,10 +145,11 @@ export const setUserPreferenceCookie = (res, preferences) => {
  */
 export const setThemeCookie = (res, theme) => {
   res.cookie("theme", theme, {
-    secure: isProd,
-    sameSite: isProd ? "none" : "lax",
+    secure: isHttps, // true in production (HTTPS required)
+    sameSite: isProd ? "none" : "lax", // "none" for cross-origin in production
     maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
-    path: '/'
+    path: '/',
+    domain: isProd ? process.env.COOKIE_DOMAIN : undefined
   });
 };
 
