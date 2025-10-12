@@ -24,12 +24,15 @@ const ProfileHeader = () => {
       {/* Right Section - Notifications and Profile */}
       <div className="flex items-center gap-8 ">
         {/* Notification Bell */}
-        <div className="relative cursor-pointer">
+        <div
+          className="relative cursor-pointer p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+          onClick={() => router.push("/notifications")}
+        >
           <LuBell className="w-6 h-6 font-[800]" />
 
           {/* Show badge if notifications exist */}
           {notifications > 0 && (
-            <span className="absolute -top-3 -right-2 flex items-center justify-center w-5 h-5 rounded-full bg-[#FF6B35] text-white text-xs font-bold leading-[150.7%] tracking-[8%]">
+            <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 rounded-full bg-[#FF6B35] text-white text-xs font-bold leading-[150.7%] tracking-[8%]">
               {notifications}
             </span>
           )}

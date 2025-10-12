@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/store/hooks";
+import { useGetCurrentUserQuery } from "@/store/slices/authSlice";
 import ProfileHeader from "../newuser/components/header/ProfileHeader"
 // import Sidebar from "./components/sidebar/Sidebar";
 import Sidebar from "@/components/Sidebar";
@@ -11,6 +13,7 @@ import AboutUser from "./components/sections/aboutUser/AboutUser"
 import Post from "../newuser/components/sections/posts/Posts"
 import WorkExperience from "../newuser/components/sections/workExperience/WorkExperience"
 import Education from "../newuser/components/sections/education/Education"
+import FeedbackReviews from "@/components/feedbackReviews/FeedbackReviews";
 // import AwardsAndCertifications from "../newuser/components/sections/awardsAndCertifications/AwardsAndCertifications"
 // import FeaturedVideos from "../newuser/components/sections/featuredVideos/FeaturedVideos"
 
@@ -34,6 +37,16 @@ export default function ParticipantLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+  
+  // Authentication hooks
+  const { user, isAuthenticated } = useAuth();
+  const { data: currentUserData } = useGetCurrentUserQuery();
+
+  // Debug logging
+  console.log("ParticipantLayout - user:", user);
+  console.log("ParticipantLayout - currentUserData:", currentUserData);
+  console.log("ParticipantLayout - isAuthenticated:", isAuthenticated);
+  
   // Ensure page always starts from the top
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -59,10 +72,11 @@ export default function ParticipantLayout({
             </div>
           ) : isProfilePage ? (
           <main className="flex flex-col items-center justify-between gap-5 py-5 px-4 lg:px-0">
-            <AboutUser />
-            <Post />
-            <WorkExperience />
-            <Education />
+            <AboutUser user={user || currentUserData?.user} />
+            <Post user={user || currentUserData?.user} />
+            <WorkExperience user={user || currentUserData?.user} />
+            <Education user={user || currentUserData?.user} />
+            <FeedbackReviews user={user || currentUserData?.user} />
             {/* <AwardsAndCertifications />
             <FeaturedVideos /> */}
           </main>) : (

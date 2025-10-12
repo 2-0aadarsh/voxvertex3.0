@@ -170,15 +170,16 @@ export default function SignupForm() {
         </div>
       )}
 
-      <div className="flex justify-between mt-4">
-        <button
-          onClick={handlePrev}
-          disabled={currentStep === 1}
-          className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back
-        </button>
+      <div className={`flex mt-4 ${currentStep === 1 ? 'justify-end' : 'justify-between'}`}>
+        {currentStep > 1 && (
+          <button
+            onClick={handlePrev}
+            className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-800 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+        )}
 
         {currentStep !== 2 && (
           <button

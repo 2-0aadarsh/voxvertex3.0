@@ -10,6 +10,33 @@ import {
 } from "react-icons/fi";
 import { toast } from "react-hot-toast";
 
+// Post content component with read more functionality
+const PostContent = ({ content, maxLength = 500 }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  if (!content) return null;
+
+  const shouldTruncate = content.length > maxLength;
+  const displayContent =
+    shouldTruncate && !isExpanded
+      ? content.substring(0, maxLength) + "..."
+      : content;
+
+  return (
+    <div className="text-[rgba(0,0,0,0.6)] text-sm leading-relaxed break-words overflow-wrap-anywhere whitespace-pre-wrap max-w-full">
+      <p>{displayContent}</p>
+      {shouldTruncate && (
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="text-[#FF6B35] hover:text-orange-600 font-medium text-sm mt-2 transition-colors"
+        >
+          {isExpanded ? "Read Less" : "Read More"}
+        </button>
+      )}
+    </div>
+  );
+};
+
 const MediaGallery = ({ media }) => {
   if (!media || media.length === 0) return null;
 
@@ -134,6 +161,7 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
   const [editContent, setEditContent] = useState(
     post?.caption || post?.content || ""
   );
@@ -141,12 +169,26 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const handleEdit = async () => {
-    if (isEditing) return;
+    if (isUpdating) return;
 
     try {
-      setIsEditing(true);
+      setIsUpdating(true);
 
-      // Call API to update post using the correct enhanced-posts endpoint
+      // Gracefully handle content length - truncate if too long
+      let finalContent = editContent;
+      let wasTruncated = false;
+
+      if (editContent.length > 2000) {
+        finalContent = editContent.substring(0, 2000).trim();
+        wasTruncated = true;
+        console.log(
+          "📝 Edit content truncated from",
+          editContent.length,
+          "to 2000 characters"
+        );
+      }
+
+      // Call API to update post using the correct enhanced-posts route
       const apiUrl = `${
         process.env.NEXT_PUBLIC_API_URL ||
         "https://mission-jai-ganesh-production.up.railway.app/api"
@@ -158,7 +200,7 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          caption: editContent,
+          caption: finalContent,
         }),
       });
 
@@ -172,13 +214,25 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
       // Close menu and notify parent with updated post
       setIsOpen(false);
       setIsEditing(false);
+      setIsUpdating(false);
       onEdit(postId, result.post);
-      toast.success("Post updated successfully");
+
+      // Show appropriate success message
+      if (wasTruncated) {
+        toast.success(
+          "Post updated successfully! (Content was shortened to fit the limit)",
+          {
+            duration: 4000,
+          }
+        );
+      } else {
+        toast.success("Post updated successfully");
+      }
     } catch (error) {
       console.error("Error updating post:", error);
       toast.error(error.message || "Failed to update post");
     } finally {
-      setIsEditing(false);
+      setIsUpdating(false);
     }
   };
 
@@ -188,7 +242,7 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
     try {
       setIsDeleting(true);
 
-      // Call API to delete post using the correct enhanced-posts endpoint
+      // Call API to delete post using the correct enhanced-posts route
       const apiUrl = `${
         process.env.NEXT_PUBLIC_API_URL ||
         "https://mission-jai-ganesh-production.up.railway.app/api"
@@ -219,7 +273,7 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
   };
 
   return (
-    <div className="relative">
+    <div className="relative z-20">
       <motion.button
         onClick={toggleMenu}
         whileHover={{ scale: 1.2, rotate: 10, color: "#FF6B35" }}
@@ -231,7 +285,7 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
       </motion.button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-1 w-36 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+        <div className="absolute right-0 mt-1 w-36 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
           <div className="py-1" role="menu" aria-orientation="vertical">
             <button
               className="flex items-center w-full px-4 py-2 text-sm text-orange-600 hover:bg-orange-50"
@@ -258,7 +312,7 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
 
       {/* Edit Modal */}
       {isEditing && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-20 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl p-6 w-full max-w-md mx-4">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Edit Post
@@ -266,13 +320,30 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
             <textarea
               value={editContent}
               onChange={(e) => setEditContent(e.target.value)}
-              className="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 break-words overflow-wrap-anywhere"
               placeholder="What's on your mind?"
+              maxLength={2000}
             />
+
+            {/* Character counter for edit modal */}
+            <div className="flex justify-end mt-2">
+              <span
+                className={`text-xs font-medium ${
+                  editContent.length > 2000
+                    ? "text-red-500"
+                    : editContent.length > 1800
+                    ? "text-orange-500"
+                    : "text-gray-400"
+                }`}
+              >
+                {editContent.length}/2000
+              </span>
+            </div>
             <div className="flex justify-end space-x-3 mt-4">
               <button
                 onClick={() => {
                   setIsEditing(false);
+                  setIsUpdating(false);
                   setEditContent(post?.caption || post?.content || "");
                 }}
                 className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
@@ -281,10 +352,10 @@ const PostMenu = ({ postId, post, onDelete, onEdit }) => {
               </button>
               <button
                 onClick={handleEdit}
-                disabled={isEditing || !editContent.trim()}
+                disabled={isUpdating || !editContent.trim()}
                 className="px-4 py-2 text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
               >
-                {isEditing ? "Updating..." : "Update"}
+                {isUpdating ? "Updating..." : "Update"}
               </button>
             </div>
           </div>
@@ -337,17 +408,17 @@ const RecentPosts = ({ recentPosts, onPostDelete, onPostEdit }) => {
                 boxShadow: "0px 4px 12px rgba(0,0,0,0.12)",
               }}
               transition={{ type: "spring", stiffness: 250, damping: 18 }}
-              className="bg-[rgba(255,107,53,0.1)] border border-[rgba(255,107,53,0.24)] rounded-2xl p-5 transition-all"
+              className="bg-[rgba(255,107,53,0.1)] border border-[rgba(255,107,53,0.24)] rounded-2xl p-5 transition-all w-full max-w-full relative"
             >
-              {/* Post content */}
-              <p className="text-[rgba(0,0,0,0.6)] text-sm leading-relaxed">
-                {post.caption || post.content}
-              </p>
+              {/* Post content with text overflow protection */}
+              <div className="overflow-hidden">
+                <PostContent content={post.caption || post.content} />
+              </div>
 
               {/* Media gallery */}
               <MediaGallery media={post.media} />
 
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center relative z-10">
                 <div className="flex items-center space-x-4">
                   <span className="text-xs text-[rgba(107,114,128,0.65)] font-medium">
                     {post.date}

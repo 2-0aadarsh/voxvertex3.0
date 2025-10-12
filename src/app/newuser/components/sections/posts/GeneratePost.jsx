@@ -108,9 +108,23 @@ const GeneratePost = ({ onPost }) => {
     setUploadProgress(10);
 
     try {
+      // Gracefully handle content length - truncate if too long
+      let finalContent = content;
+      let wasTruncated = false;
+
+      if (content.length > 2000) {
+        finalContent = content.substring(0, 2000).trim();
+        wasTruncated = true;
+        console.log(
+          "📝 Content truncated from",
+          content.length,
+          "to 2000 characters"
+        );
+      }
+
       // Create FormData to handle file uploads
       const formData = new FormData();
-      formData.append("caption", content); // Changed from "content" to "caption" to match backend schema
+      formData.append("caption", finalContent); // Use truncated content
       formData.append("visibility", "public");
       formData.append("category", "general");
 
@@ -178,7 +192,18 @@ const GeneratePost = ({ onPost }) => {
         setContent("");
         setSelectedFiles([]);
         setPreviewUrls([]);
-        toast.success("Post created successfully!");
+
+        // Show appropriate success message
+        if (wasTruncated) {
+          toast.success(
+            "Post created successfully! (Content was shortened to fit the limit)",
+            {
+              duration: 4000,
+            }
+          );
+        } else {
+          toast.success("Post created successfully!");
+        }
       } else {
         setError(data.message || "Failed to create post");
         toast.error(data.message || "Failed to create post");
@@ -204,9 +229,44 @@ const GeneratePost = ({ onPost }) => {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="What's on your mind? Share insights, achievements, or professional updates..."
-          className="w-full bg-transparent outline-none resize-none text-[#FF6B35] placeholder-[#FF6B35]/70 text-base h-[120px]"
+          className="w-full bg-transparent outline-none resize-none text-[#FF6B35] placeholder-[#FF6B35]/70 text-base h-[120px] break-words overflow-wrap-anywhere"
           disabled={isUploading}
+          maxLength={2000}
         />
+
+        {/* Character counter with smart warnings */}
+        <div className="flex justify-end mt-2">
+          <span
+            className={`text-xs font-medium ${
+              content.length > 2000
+                ? "text-red-500"
+                : content.length > 1800
+                ? "text-orange-500"
+                : "text-gray-400"
+            }`}
+          >
+            {content.length}/2000
+          </span>
+        </div>
+
+        {/* Smart warning messages */}
+        {content.length > 1800 && content.length <= 2000 && (
+          <div className="mt-2 p-2 bg-orange-50 border border-orange-200 rounded-lg">
+            <p className="text-xs text-orange-700">
+              ⚠️ Your post is getting long. Consider shortening it for better
+              readability.
+            </p>
+          </div>
+        )}
+
+        {content.length > 2000 && (
+          <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded-lg">
+            <p className="text-xs text-red-700">
+              🚫 Post too long! It will be automatically shortened to 2000
+              characters when posted.
+            </p>
+          </div>
+        )}
 
         {/* File Previews */}
         {previewUrls.length > 0 && (

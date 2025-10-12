@@ -49,8 +49,77 @@ export default function CreateDispute() {
   const updateFormData = (data: Partial<DisputeFormData>) =>
     setFormData(prev => ({ ...prev, ...data }));
 
-  const handleNext = () => setCurrentStep(s => Math.min(s + 1, totalSteps));
+  const handleNext = () => {
+    // Validate current step before proceeding
+    if (!validateCurrentStep()) {
+      return; // Don't proceed if validation fails
+    }
+    setCurrentStep(s => Math.min(s + 1, totalSteps));
+  };
+
+  // Check if current step is valid to enable/disable Next button
+  const isCurrentStepValid = (): boolean => {
+    switch (currentStep) {
+      case 1: // Event Selection
+        return !!(formData.eventId && formData.eventName);
+      
+      case 2: // Parties Involved
+        return !!(formData.partiesInvolved && formData.partiesInvolved.length > 0);
+      
+      case 3: // Dispute Details
+        return !!(formData.disputeTitle?.trim() && formData.disputeReason?.trim());
+      
+      case 4: // Description
+        return !!(formData.description?.trim());
+      
+      case 5: // Review
+        return true; // Review step doesn't need validation
+      
+      default:
+        return true;
+    }
+  };
+  
   const handlePrevious = () => setCurrentStep(s => Math.max(s - 1, 1));
+
+  // Validation function for each step
+  const validateCurrentStep = (): boolean => {
+    switch (currentStep) {
+      case 1: // Event Selection
+        if (!formData.eventId || !formData.eventName) {
+          alert('Please select an event before proceeding to the next step.');
+          return false;
+        }
+        return true;
+      
+      case 2: // Parties Involved
+        if (!formData.partiesInvolved || formData.partiesInvolved.length === 0) {
+          alert('Please add at least one party involved before proceeding.');
+          return false;
+        }
+        return true;
+      
+      case 3: // Dispute Details
+        if (!formData.disputeTitle?.trim() || !formData.disputeReason?.trim()) {
+          alert('Please fill in the dispute title and reason before proceeding.');
+          return false;
+        }
+        return true;
+      
+      case 4: // Description
+        if (!formData.description?.trim()) {
+          alert('Please provide a detailed description before proceeding.');
+          return false;
+        }
+        return true;
+      
+      case 5: // Review
+        return true; // Review step doesn't need validation
+      
+      default:
+        return true;
+    }
+  };
 
   // helper to map urgency enum to priority string expected by backend
   const mapUrgencyToPriority = (u: UrgencyLevel | undefined) => {
@@ -148,7 +217,18 @@ export default function CreateDispute() {
           {currentStep < totalSteps && (
             <div className="flex justify-center items-center gap-4 mt-10 pt-6 border-t border-gray-200 px-6">
               <button type="button" onClick={handlePrevious} disabled={currentStep === 1} className="px-6 py-2 border-2 border-orange-500 text-orange-500 rounded-full font-medium hover:bg-orange-50 transition disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
-              <button type="button" onClick={handleNext} className="px-8 py-2 bg-orange-500 text-white rounded-full font-medium hover:bg-orange-600 transition">Next</button>
+              <button 
+                type="button" 
+                onClick={handleNext} 
+                disabled={!isCurrentStepValid()}
+                className={`px-8 py-2 rounded-full font-medium transition ${
+                  isCurrentStepValid() 
+                    ? 'bg-orange-500 text-white hover:bg-orange-600' 
+                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                }`}
+              >
+                Next
+              </button>
             </div>
           )}
         </main>

@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, Suspense } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/store/hooks';
 import { useGetCurrentUserQuery } from '@/store/slices/authSlice';
 import { selectSpeakers, useGetSpeakersQuery } from '@/store/slices/speakersSlice';
@@ -14,7 +15,7 @@ const Navbar = dynamic(() => import('@/components/Navbar'), {
   ssr: false
 });
 
-// Layout imports
+// Layout importsbg
 import ProfileHeader from '../components/layout/ProfileHeader';
 
 // Profile imports
@@ -34,6 +35,7 @@ import FeedbackSection from '../components/profile/FeedbackSection';
 const SpeakerProfile: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('Experience');
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const router = useRouter();
   
   // Get speaker ID from URL parameters (using useParams for dynamic routes)
   const params = useParams();
@@ -148,10 +150,32 @@ const SpeakerProfile: React.FC = () => {
   // Handle loading and error states
   if (!speakerId) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Speaker Not Found</h2>
-          <p className="text-gray-600">No speaker ID provided in the URL.</p>
+      <div className="min-h-screen bg-gray-50">
+        <Suspense fallback={<div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div></div>}>
+          <Navbar 
+            user={user || undefined}
+            currentUserData={currentUserData}
+            isAuthenticated={isAuthenticated}
+            forceHomepageStyle={true}
+            getProfileImageUrl={getProfileImageUrl}
+          />
+        </Suspense>
+        <div className="max-w-8xl mx-auto px-6 py-6">
+          <div className="mb-6">
+            <button
+              onClick={() => router.push('/speakers')}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B35] focus:ring-offset-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Speakers
+            </button>
+          </div>
+          <div className="flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Speaker Not Found</h2>
+              <p className="text-gray-600">No speaker ID provided in the URL.</p>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -159,16 +183,38 @@ const SpeakerProfile: React.FC = () => {
 
   if ((isLoadingDetailedProfile || isLoadingSpeakers) && !speaker) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Loading Speaker Profile...</h2>
-          <p className="text-gray-600">Please wait while we load the speaker information.</p>
-          {(detailedProfileError || speakersError) && (
-            <p className="text-red-600 mt-2">
-              Error loading speaker: {(detailedProfileError || speakersError)?.toString()}
-            </p>
-          )}
+      <div className="min-h-screen bg-gray-50">
+        <Suspense fallback={<div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div></div>}>
+          <Navbar 
+            user={user || undefined}
+            currentUserData={currentUserData}
+            isAuthenticated={isAuthenticated}
+            forceHomepageStyle={true}
+            getProfileImageUrl={getProfileImageUrl}
+          />
+        </Suspense>
+        <div className="max-w-8xl mx-auto px-6 py-6">
+          <div className="mb-6">
+            <button
+              onClick={() => router.push('/speakers')}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B35] focus:ring-offset-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Speakers
+            </button>
+          </div>
+          <div className="flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Loading Speaker Profile...</h2>
+              <p className="text-gray-600">Please wait while we load the speaker information.</p>
+              {(detailedProfileError || speakersError) && (
+                <p className="text-red-600 mt-2">
+                  Error loading speaker: {(detailedProfileError || speakersError)?.toString()}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -176,10 +222,32 @@ const SpeakerProfile: React.FC = () => {
 
   if (!speaker) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Speaker Not Found</h2>
-          <p className="text-gray-600">The requested speaker profile could not be found.</p>
+      <div className="min-h-screen bg-gray-50">
+        <Suspense fallback={<div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div></div>}>
+          <Navbar 
+            user={user || undefined}
+            currentUserData={currentUserData}
+            isAuthenticated={isAuthenticated}
+            forceHomepageStyle={true}
+            getProfileImageUrl={getProfileImageUrl}
+          />
+        </Suspense>
+        <div className="max-w-8xl mx-auto px-6 py-6">
+          <div className="mb-6">
+            <button
+              onClick={() => router.push('/speakers')}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B35] focus:ring-offset-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Speakers
+            </button>
+          </div>
+          <div className="flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Speaker Not Found</h2>
+              <p className="text-gray-600">The requested speaker profile could not be found.</p>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -198,6 +266,17 @@ const SpeakerProfile: React.FC = () => {
       </Suspense>
       
       <div className="max-w-8xl mx-auto px-6 py-6">
+        {/* Back to Speakers Button */}
+        <div className="mb-6">
+          <button
+            onClick={() => router.push('/speakers')}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF6B35] focus:ring-offset-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Speakers
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-7 gap-2">
           <div className="lg:col-span-5">
             <ProfileHeader speaker={speaker} />

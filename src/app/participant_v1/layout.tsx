@@ -3,6 +3,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { useEffect } from "react";
+import { useAuth } from "@/store/hooks";
+import { useGetCurrentUserQuery } from "@/store/slices/authSlice";
 import ProfileHeader from "../newuser/components/header/ProfileHeader"
 // import Sidebar from "./components/sidebar/Sidebar";
 import Sidebar from "@/components/Sidebar";
@@ -32,6 +34,15 @@ export default function ParticipantLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Authentication hooks
+  const { user, isAuthenticated } = useAuth();
+  const { data: currentUserData } = useGetCurrentUserQuery();
+
+  // Debug logging
+  console.log("ParticipantV1Layout - user:", user);
+  console.log("ParticipantV1Layout - currentUserData:", currentUserData);
+  console.log("ParticipantV1Layout - isAuthenticated:", isAuthenticated);
+  
   // Ensure page always starts from the top
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,12 +55,12 @@ export default function ParticipantLayout({
         <Sidebar />
         <div className="w-full bg-[#fffbf5] ml-64">
           <main className="flex flex-col items-center justify-between gap-5 py-5 px-4 lg:px-0">
-            <AboutUser />
-            <Post />
-            <WorkExperience />
-            <Education />
-            <AwardsAndCertifications />
-            <FeaturedVideos />
+            <AboutUser user={user || currentUserData?.user} />
+            <Post user={user || currentUserData?.user} />
+            <WorkExperience user={user || currentUserData?.user} />
+            <Education user={user || currentUserData?.user} />
+            <AwardsAndCertifications user={user || currentUserData?.user} />
+            <FeaturedVideos user={user || currentUserData?.user} />
           </main>
         </div>
       </div>

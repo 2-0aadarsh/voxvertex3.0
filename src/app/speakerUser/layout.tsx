@@ -87,6 +87,11 @@ export default function SpeakerUserLayout({
   const { user, isAuthenticated } = useAuth();
   const { data: currentUserData } = useGetCurrentUserQuery();
 
+  // Debug logging
+  console.log("SpeakerUserLayout - user:", user);
+  console.log("SpeakerUserLayout - currentUserData:", currentUserData);
+  console.log("SpeakerUserLayout - isAuthenticated:", isAuthenticated);
+
   // Helper function to get profile image URL
   const getProfileImageUrl = (profileImage: string | { data?: unknown; contentType?: string; url?: string } | null | undefined) => {
     if (!profileImage) {
@@ -133,7 +138,7 @@ export default function SpeakerUserLayout({
         <div className="w-full bg-[#fffbf5] ml-64">
           <main className="flex flex-col items-center justify-between gap-5 py-5 px-4 lg:px-0">
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AboutUser />
+              <AboutUser user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
@@ -141,27 +146,27 @@ export default function SpeakerUserLayout({
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Post />
+              <Post user={user || currentUserData?.user} />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <WorkExperience />
+              <WorkExperience user={user || currentUserData?.user} />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Education />
+              <Education user={user || currentUserData?.user} />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AwardsAndCertifications />
+              <AwardsAndCertifications user={user || currentUserData?.user} />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeaturedVideos />
+              <FeaturedVideos user={user || currentUserData?.user} />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeedbackReviews />
+              <FeedbackReviews user={user || currentUserData?.user} />
             </Suspense>
           </main>
         </div>

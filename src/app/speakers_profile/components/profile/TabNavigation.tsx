@@ -7,7 +7,7 @@ interface TabNavigationProps {
 }
 
 const TabNavigation: React.FC<TabNavigationProps> = ({ activeTab, setActiveTab, tabs }) => (
-  <div className="flex w-full mb-6">
+  <div className="flex w-full mb-6 bg-gray-100">
     {tabs.map((tab) => (
       <button
         key={tab}

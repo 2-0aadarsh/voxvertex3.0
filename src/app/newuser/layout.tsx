@@ -136,31 +136,31 @@ export default function NewUserLayout({
         <div className="w-full bg-[#fffbf5] ml-64">
           <main className="flex flex-col items-center justify-between gap-5 py-5 px-4 lg:px-0">
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AboutUser />
+              <AboutUser user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Post />
+              <Post user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <WorkExperience />
+              <WorkExperience user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Education />
+              <Education user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AwardsAndCertifications />
+              <AwardsAndCertifications user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeaturedVideos />
+              <FeaturedVideos user={user || currentUserData?.user} />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeedbackReviews />
+              <FeedbackReviews user={user || currentUserData?.user} />
             </Suspense>
           </main>
         </div>

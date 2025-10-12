@@ -29,10 +29,16 @@ interface SpeakersContainerProps {
     eventTypes?: string[];
     priceRange?: { min: number; max: number };
   };
+  user?: any;
+  currentUserData?: any;
+  isAuthenticated?: boolean;
 }
 
 const SpeakersContainer: React.FC<SpeakersContainerProps> = ({
-  initialFilters = {}
+  initialFilters = {},
+  user,
+  currentUserData,
+  isAuthenticated
 }) => {
   const dispatch = useAppDispatch();
 
@@ -549,6 +555,9 @@ const SpeakersContainer: React.FC<SpeakersContainerProps> = ({
                   onUnsaveSpeaker={handleUnsaveSpeaker}
                   showSaveButton={true}
                   isSaved={savedStatusMap[speaker._id] || false}
+                  user={user}
+                  currentUserData={currentUserData}
+                  isAuthenticated={isAuthenticated}
                 />
               ))}
             </div>

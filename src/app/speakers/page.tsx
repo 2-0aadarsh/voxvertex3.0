@@ -62,7 +62,10 @@ const SpeakerMarketplaceContent: React.FC = () => {
       {/* Speakers Container with Optimized Data Fetching */}
       <SpeakersContainer 
         key={searchQuery} 
-        initialFilters={{ searchQuery }} 
+        initialFilters={{ searchQuery }}
+        user={user}
+        currentUserData={currentUserData}
+        isAuthenticated={isAuthenticated}
       />
     </div>
   );

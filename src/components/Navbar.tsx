@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Search,
   User,
@@ -42,6 +42,7 @@ const Navbar: React.FC<NavbarProps> = ({
   getProfileImageUrl,
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const { logout } = useAuth();
   const [showSidebar, setShowSidebar] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
@@ -132,7 +133,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const getUserInitials = () => {
     const firstName = user?.firstName || currentUserData?.user?.firstName;
     const lastName = user?.lastName || currentUserData?.user?.lastName;
-
+    
     if (firstName && lastName) {
       return `${firstName} ${lastName}`
         .split(" ")
@@ -148,7 +149,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const getFullName = () => {
     const firstName = user?.firstName || currentUserData?.user?.firstName;
     const lastName = user?.lastName || currentUserData?.user?.lastName;
-
+    
     if (firstName && lastName) {
       return `${firstName} ${lastName}`;
     }
@@ -169,7 +170,7 @@ const Navbar: React.FC<NavbarProps> = ({
           {/* Small Screen Layout: Hamburger, Logo, Login equidistant */}
           <div className="flex items-center justify-between w-full lg:hidden">
             {/* Hamburger Menu */}
-            <button
+            <button 
               onClick={() => setShowSidebar(true)}
               className="text-gray-900 hover:text-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-50 rounded-md p-1 flex-shrink-0"
               aria-label="Open mobile menu"
@@ -252,23 +253,23 @@ const Navbar: React.FC<NavbarProps> = ({
           {/* Large Screen Layout: Logo left, search, nav, login */}
           <div className="hidden lg:flex items-center justify-center w-full">
             {/* Logo - Left Corner */}
-            <div className="flex-shrink-0">
-              <Logo absolute={true} />
-            </div>
+          <div className="flex-shrink-0">
+            <Logo absolute={true} />
+          </div>
 
             {/* Search Bar */}
-            {showSearch && (
+          {showSearch && (
               <div className="flex-1 max-w-xl ml-28">
                 <form
                   onSubmit={handleSearchSubmit}
                   className="relative flex items-center"
                 >
-                  <Search className="absolute left-3 top-0 bottom-0 m-auto text-gray-400 w-4 h-4" />
-                  <input
-                    type="text"
-                    placeholder="Search Speaker"
-                    value={searchQuery}
-                    onChange={handleSearchChange}
+                <Search className="absolute left-3 top-0 bottom-0 m-auto text-gray-400 w-4 h-4" />
+                <input
+                  type="text"
+                  placeholder="Search Speaker"
+                  value={searchQuery}
+                  onChange={handleSearchChange}
                     className="w-full pl-10 pr-10 py-2.5 border border-[#FF6B35]/70 rounded-full focus:ring-2 focus:ring-[#FF6B35] focus:border-[#FF6B35] focus:outline-none focus:ring-offset-0 text-sm bg-white"
                     style={{
                       boxShadow: "none",
@@ -283,130 +284,142 @@ const Navbar: React.FC<NavbarProps> = ({
                       e.target.style.borderColor = "rgba(255, 107, 53, 0.7)";
                     }}
                   />
-                </form>
-              </div>
-            )}
+              </form>
+            </div>
+          )}
 
             {/* Navigation Links */}
-            <nav className="flex items-center space-x-8 ml-auto">
-              <button
+          <nav className="flex items-center space-x-8 ml-auto">
+            <button 
                 onClick={() => router.push("/about")}
-                className="cursor-pointer hidden lg:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105"
-              >
-                About
-              </button>
-              <button
+                className={`cursor-pointer hidden lg:flex font-medium text-[16px] transition-colors duration-200 hover:scale-105 ${
+                  pathname === "/about" 
+                    ? "text-[#FF6B35] border-b-2 border-[#FF6B35] pb-1" 
+                    : "text-gray-900 hover:text-[#FF6B35]"
+                }`}
+            >
+              About
+            </button>
+            <button 
                 onClick={() => router.push("/speakers")}
-                className="cursor-pointer hidden lg:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105"
-              >
-                Speaker
-              </button>
-              <button
+                className={`cursor-pointer hidden lg:flex font-medium text-[16px] transition-colors duration-200 hover:scale-105 ${
+                  pathname === "/speakers" 
+                    ? "text-[#FF6B35] border-b-2 border-[#FF6B35] pb-1" 
+                    : "text-gray-900 hover:text-[#FF6B35]"
+                }`}
+            >
+              Speaker
+            </button>
+            <button 
                 onClick={() => router.push("/events_dashboard")}
-                className="cursor-pointer hidden lg:flex text-gray-900 hover:text-[#FF6B35] font-medium text-sm transition-colors duration-200 hover:scale-105"
-              >
-                Events
-              </button>
-
-              {/* Conditional rendering based on authentication */}
-              {isAuthenticated && (user || currentUserData?.user) ? (
-                <div className="relative">
-                  <button
-                    onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                    className="w-40 h-10 cursor-pointer flex items-center justify-between"
-                  >
-                    {(() => {
+                className={`cursor-pointer hidden lg:flex font-medium text-[16px] transition-colors duration-200 hover:scale-105 ${
+                  pathname === "/events_dashboard" 
+                    ? "text-[#FF6B35] border-b-2 border-[#FF6B35] pb-1" 
+                    : "text-gray-900 hover:text-[#FF6B35]"
+                }`}
+            >
+              Events
+            </button>
+            
+            {/* Conditional rendering based on authentication */}
+            {isAuthenticated && (user || currentUserData?.user) ? (
+              <div className="relative">
+                <button 
+                  onClick={() => setShowProfileDropdown(!showProfileDropdown)}
+                  className="w-40 h-10 cursor-pointer flex items-center justify-between"
+                >
+                  {(() => {
                       const profileImageUrl = getProfileImage(
                         user?.profileImageUrl ||
                           currentUserData?.user?.profileImageUrl ||
                           user?.profileImage ||
                           currentUserData?.user?.profileImage
                       );
-                      return (
-                        <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center">
-                          {profileImageUrl ? (
-                            <img
-                              src={profileImageUrl}
-                              alt="profile"
-                              className="w-full h-full object-cover object-center"
-                              onError={(e) => {
-                                // Fallback to initials if image fails to load
-                                e.currentTarget.style.display = "none";
+                    return (
+                      <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center">
+                        {profileImageUrl ? (
+                          <img
+                            src={profileImageUrl}
+                            alt="profile"
+                            className="w-full h-full object-cover object-center"
+                            onError={(e) => {
+                              // Fallback to initials if image fails to load
+                              e.currentTarget.style.display = "none";
                                 const nextElement = e.currentTarget
                                   .nextElementSibling as HTMLElement;
-                                if (nextElement) {
-                                  nextElement.style.display = "flex";
-                                }
-                              }}
-                            />
-                          ) : null}
-                          <div
-                            className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-sm"
-                            style={{
-                              display: profileImageUrl ? "none" : "flex",
+                              if (nextElement) {
+                                nextElement.style.display = "flex";
+                              }
                             }}
-                          >
-                            {getUserInitials()}
-                          </div>
+                          />
+                        ) : null}
+                        <div
+                          className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold text-sm"
+                          style={{
+                            display: profileImageUrl ? "none" : "flex",
+                          }}
+                        >
+                          {getUserInitials()}
                         </div>
-                      );
-                    })()}
+                      </div>
+                    );
+                  })()}
                     <h2 className="text-sm font-medium">{getFullName()}</h2>
-                    <IoIosArrowDown className="cursor-pointer w-4 h-4" />
-                  </button>
+                  <IoIosArrowDown className="cursor-pointer w-4 h-4" />
+                </button>
 
                   {/* Profile Dropdown Menu */}
-                  {showProfileDropdown && (
+                {showProfileDropdown && (
                     <div className="absolute  right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200">
-                      <button
-                        onClick={() => {
-                          // Get user role from user object or currentUserData
+                    <button
+                      onClick={() => {
+                        // Get user role from user object or currentUserData
                           const userRole =
                             user?.role || currentUserData?.user?.role;
-
-                          // Use same logic as login page
-                          switch (userRole) {
+                        
+                        // Use same logic as login page
+                        switch (userRole) {
                             case "speaker":
                               router.push("/speakerUser");
-                              break;
+                            break;
                             case "organizer":
                               router.push("/newuser");
-                              break;
+                            break;
                             case "participant":
                               router.push("/participant");
-                              break;
-                            default:
+                            break;
+                          default:
                               router.push("/newuser"); // fallback
-                          }
-                          setShowProfileDropdown(false);
-                        }}
-                        className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        Dashboard
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          handleLogout();
-                          setShowProfileDropdown(false);
-                        }}
+                        }
+                        setShowProfileDropdown(false);
+                      }}
+                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
+                      Dashboard
+                    </button>
+                    
+                    <button
+                      onClick={() => {
+                        handleLogout();
+                        setShowProfileDropdown(false);
+                      }}
                         className="block w-full text-left px-4 py-4 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        Logout
-                      </button>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <button
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button 
                   onClick={() => (window.location.href = "/signup/login")}
                   className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-medium text-sm transition-colors"
-                >
-                  Login
-                </button>
-              )}
-            </nav>
-          </div>
+              >
+                Login
+              </button>
+            )}
+          </nav>
+        </div>
         </div>
       </div>
 

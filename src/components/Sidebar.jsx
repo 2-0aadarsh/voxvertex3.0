@@ -137,12 +137,6 @@ const Sidebar = ({ userRole = "newuser" }) => {
         currentPath === "/participant",
     },
     {
-      icon: <LuMessageCircleMore />,
-      label: "Messages",
-      href: "/messages",
-      active: currentPath === "/messages",
-    },
-    {
       icon: <CalendarDays />,
       label: "Events",
       href: getEventsRedirect(),
@@ -167,21 +161,19 @@ const Sidebar = ({ userRole = "newuser" }) => {
 
   // Build navigation with role-based items
   const isParticipant = getUserRole() === "participant";
-  const participantNotificationsItem = {
-    icon: <Bell />,
-    label: "Notifications",
-    href: "/participant/notifications",
-    active: currentPath === "/participant/notifications",
-  };
 
   const navigationItems = isParticipant
     ? [
-        ...baseNavigationItems.slice(0, 2), // Dashboard and Messages
-        participantNotificationsItem,
-        ...baseNavigationItems.slice(2), // Events, Payments, Dispute
+        ...baseNavigationItems, // Profile, Events, Dispute (no Messages or Notifications)
       ]
     : [
-        ...baseNavigationItems.slice(0, 2), // Dashboard and Messages
+        ...baseNavigationItems.slice(0, 1), // Profile
+        {
+          icon: <LuMessageCircleMore />,
+          label: "Messages",
+          href: "/messages",
+          active: currentPath === "/messages",
+        },
         {
           icon: <IoCalendarOutline />,
           label: "Bookings",
@@ -189,7 +181,7 @@ const Sidebar = ({ userRole = "newuser" }) => {
           active:
             currentPath === "/booking" || currentPath.startsWith("/booking"),
         },
-        ...baseNavigationItems.slice(2), // Events, Payments, Dispute
+        ...baseNavigationItems.slice(1), // Events, Dispute
       ];
 
   const bottomItems = [

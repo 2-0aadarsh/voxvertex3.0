@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { 
   MapPin, 
@@ -51,6 +51,9 @@ interface SpeakerCardProps {
   onUnsaveSpeaker?: (speakerId: string) => Promise<void>;
   showSaveButton?: boolean;
   isSaved?: boolean;
+  user?: any;
+  currentUserData?: any;
+  isAuthenticated?: boolean;
 }
 
 // Define the FormData interface to match Step4's requirements
@@ -190,7 +193,10 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
   onSaveSpeaker,
   onUnsaveSpeaker,
   showSaveButton = true,
-  isSaved = false
+  isSaved = false,
+  user,
+  currentUserData,
+  isAuthenticated
 }) => {
   const [isTagCardVisible, setIsTagCardVisible] = useState(false);
   const [isBookingModalVisible, setIsBookingModalVisible] = useState(false);
@@ -220,8 +226,53 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
   });
   const router = useRouter(); // Correctly declare router here
 
+  // Get current user role
+  const currentUserRole = user?.role || currentUserData?.user?.role;
+
+  // Determine button states based on user authentication and role
+  const canViewProfile = useMemo(() => {
+    if (!isAuthenticated) return false;
+    if (currentUserRole === 'participant') return false;
+    return true; // organizer and speaker can view profiles
+  }, [isAuthenticated, currentUserRole]);
+
+  const canBookSpeaker = useMemo(() => {
+    if (!isAuthenticated) return false;
+    if (currentUserRole === 'speaker') return false; // speakers can't book themselves
+    if (currentUserRole === 'participant') return false; // participants can't book speakers
+    return true; // only organizer can book speakers
+  }, [isAuthenticated, currentUserRole]);
+
   const handleViewProfile = () => {
+    if (!canViewProfile) {
+      // Show login prompt or role restriction message
+      if (!isAuthenticated) {
+        router.push('/signup/login');
+      } else {
+        // Show message that participants can't view profiles
+        alert('Participants cannot view speaker profiles. Please contact support if you need access.');
+      }
+      return;
+    }
     router.push(`/speakers_profile/${speaker._id}`); // Redirect with speaker ID
+  };
+
+  const handleBookSpeaker = () => {
+    if (!canBookSpeaker) {
+      // Show login prompt or role restriction message
+      if (!isAuthenticated) {
+        router.push('/signup/login');
+      } else if (currentUserRole === 'speaker') {
+        // Show message that speakers can't book other speakers
+        alert('Speakers cannot book other speakers. Please log in as an organizer.');
+      } else if (currentUserRole === 'participant') {
+        // Show message that participants can't book speakers
+        alert('Participants cannot book speakers. Please log in as an organizer.');
+      }
+      return;
+    }
+    setIsBookingModalVisible(true);
+    setCurrentStep(1); // Reset to step 1 when opening modal
   };
 
 
@@ -241,10 +292,6 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
     }
   };
 
-  const handleBookSpeakerClick = () => {
-    setIsBookingModalVisible(true);
-    setCurrentStep(1); // Reset to step 1 when opening modal
-  };
 
   const handleCloseBookingModal = () => {
     setIsBookingModalVisible(false);
@@ -400,14 +447,24 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
           <div className="flex gap-3">
             <button 
               onClick={handleViewProfile}
-              className="flex-1 flex items-center justify-center gap-2 bg-white border border-[#FF6B35] text-[#FF6B35] px-4 py-2.5 rounded-lg hover:bg-orange-50 transition-colors text-sm font-medium"
+              disabled={!canViewProfile}
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg transition-colors text-sm font-medium ${
+                canViewProfile 
+                  ? 'bg-white border border-[#FF6B35] text-[#FF6B35] hover:bg-orange-50' 
+                  : 'bg-gray-100 border border-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
             >
               <Eye className="w-4 h-4" />
               View Profile
             </button>
             <button 
-              onClick={handleBookSpeakerClick}
-              className="flex-1 bg-[#FF6B35] text-white px-4 py-2.5 rounded-lg hover:bg-orange-600 transition-colors text-sm font-medium"
+              onClick={handleBookSpeaker}
+              disabled={!canBookSpeaker}
+              className={`flex-1 px-4 py-2.5 rounded-lg transition-colors text-sm font-medium ${
+                canBookSpeaker 
+                  ? 'bg-[#FF6B35] text-white hover:bg-orange-600' 
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
             >
               Book speaker
             </button>
@@ -536,15 +593,25 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
         {/* Action Buttons */}
         <div className="flex gap-2 absolute bottom-4 left-4 right-4">
           <button
-           className="flex-1 flex items-center justify-center gap-1 bg-white border border-[#FF6B35] text-[#FF6B35] px-3 py-1.5 rounded-lg hover:bg-orange-50 transition-colors text-xs font-medium"
-           onClick={handleViewProfile}
-           >
+            onClick={handleViewProfile}
+            disabled={!canViewProfile}
+            className={`flex-1 flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg transition-colors text-xs font-medium ${
+              canViewProfile 
+                ? 'bg-white border border-[#FF6B35] text-[#FF6B35] hover:bg-orange-50' 
+                : 'bg-gray-100 border border-gray-300 text-gray-500 cursor-not-allowed'
+            }`}
+          >
             <Eye className="w-3 h-3" />
             View Profile
           </button>
           <button 
-            onClick={handleBookSpeakerClick}
-            className="flex-1 bg-[#FF6B35] text-white px-3 py-1.5 rounded-lg hover:bg-orange-600 transition-colors text-xs font-medium"
+            onClick={handleBookSpeaker}
+            disabled={!canBookSpeaker}
+            className={`flex-1 px-3 py-1.5 rounded-lg transition-colors text-xs font-medium ${
+              canBookSpeaker 
+                ? 'bg-[#FF6B35] text-white hover:bg-orange-600' 
+                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+            }`}
           >
             Book speaker
           </button>

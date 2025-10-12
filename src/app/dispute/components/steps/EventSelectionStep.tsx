@@ -37,7 +37,7 @@ export default function EventSelectionStep({ formData, onFormDataUpdate }: Event
         <div
           key={event._id}
           onClick={() => handleSelectEvent(event)}
-          className={`p-4 border rounded-lg cursor-pointer ${
+          className={`p-4 border rounded-lg cursor-pointer transition-colors ${
             formData.eventId === event._id
               ? 'border-orange-400 bg-orange-50'
               : 'border-gray-200 hover:border-orange-300'
@@ -47,6 +47,12 @@ export default function EventSelectionStep({ formData, onFormDataUpdate }: Event
           <p className="text-sm text-gray-500">
             {event.startDate ? new Date(event.startDate).toLocaleDateString() : 'Date not available'}
           </p>
+          {formData.eventId === event._id && (
+            <div className="mt-2 flex items-center text-orange-600 text-sm font-medium">
+              <span className="w-2 h-2 bg-orange-500 rounded-full mr-2"></span>
+              Selected
+            </div>
+          )}
         </div>
       ))}
     </div>
