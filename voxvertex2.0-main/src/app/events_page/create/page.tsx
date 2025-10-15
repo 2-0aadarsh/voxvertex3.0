@@ -62,17 +62,25 @@ export default function CreateEvent() {
   const { data: currentUserData } = useGetCurrentUserQuery()
   
   // Simple check - only redirect to login if no auth cookies at all
+  // useEffect(() => {
+  //   const hasAuthCookies = document.cookie.includes('accessToken') || document.cookie.includes('refreshToken')
+    
+  //   if (!hasAuthCookies) {
+  //     console.log('❌ No auth cookies found, redirecting to login')
+  //     router.push('/home')
+  //     return
+  //   }
+    
+  //   console.log('✅ Auth cookies found, proceeding with event creation')
+  // }, [router])
+
+
   useEffect(() => {
-    const hasAuthCookies = document.cookie.includes('accessToken') || document.cookie.includes('refreshToken')
-    
-    if (!hasAuthCookies) {
-      console.log('❌ No auth cookies found, redirecting to login')
-      router.push('/home')
-      return
-    }
-    
-    console.log('✅ Auth cookies found, proceeding with event creation')
-  }, [router])
+  if (!isAuthenticated) {
+    router.push('/home')
+    return
+  }
+}, [isAuthenticated, router])
 
   // Helper function to get profile image URL
   const getProfileImageUrl = (profileImage: { data?: Buffer | string; contentType?: string; url?: string } | string | null | undefined) => {
