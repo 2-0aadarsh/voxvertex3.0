@@ -17,6 +17,21 @@ interface FormData {
   topics?: string[];
 }
 
+// Availability data structure from API
+interface AvailabilityData {
+  dates: string[];
+  eventTypes: {
+    category: string;
+    events: {
+      name: string;
+      price: number;
+      currency: string;
+    }[];
+  }[];
+  modes: string[];
+  timeSlots: any[];
+}
+
 interface Step1Props {
   isVisible: boolean;
   onClose: () => void;
@@ -24,9 +39,20 @@ interface Step1Props {
   onPrevious?: () => void;
   formData: FormData;
   updateFormData: (data: Partial<FormData>) => void;
+  selectedDate?: string;
+  availability?: AvailabilityData;
 }
 
-const Step1: React.FC<Step1Props> = ({ isVisible, onClose, onNext, onPrevious, formData, updateFormData }) => {
+const Step1: React.FC<Step1Props> = ({ 
+  isVisible, 
+  onClose, 
+  onNext, 
+  onPrevious, 
+  formData, 
+  updateFormData, 
+  selectedDate, 
+  availability 
+}) => {
   const [eventName, setEventName] = useState('');
   const [eventType, setEventType] = useState('');
   const [location, setLocation] = useState('');
@@ -39,6 +65,40 @@ const Step1: React.FC<Step1Props> = ({ isVisible, onClose, onNext, onPrevious, f
     if (formData.location) setLocation(formData.location);
     if (formData.attendees) setExpectedAttendees(formData.attendees.toString());
   }, [formData]);
+
+  // Get dynamic event types from availability data
+  // Since event types are available for all dates, we return all event types
+  // In a more granular system, you could filter by date if needed
+  const getAvailableEventTypes = () => {
+    if (!availability?.eventTypes || availability.eventTypes.length === 0) {
+      // Fallback to hardcoded event types if no availability data
+      return [
+        { name: 'Keynote Speaker', description: 'Main presentation at your event', price: 0, currency: 'USD' },
+        { name: 'Workshop', description: 'Interactive workshop or masterclass', price: 0, currency: 'USD' },
+        { name: 'Panel Discussion', description: 'Participate in a panel discussion', price: 0, currency: 'USD' },
+        { name: 'Breakout Session', description: 'Focused session on specific topic', price: 0, currency: 'USD' },
+        { name: 'Consultation', description: 'Private consultation or advisory session', price: 0, currency: 'USD' },
+        { name: 'Mentorship', description: 'Ongoing mentorship arrangement', price: 0, currency: 'USD' }
+      ];
+    }
+
+    // Flatten all event types from all categories
+    const allEventTypes: { name: string; description?: string; price: number; currency: string }[] = [];
+    availability.eventTypes.forEach(category => {
+      category.events.forEach(event => {
+        allEventTypes.push({
+          name: event.name,
+          description: `${category.category}`,
+          price: event.price,
+          currency: event.currency
+        });
+      });
+    });
+
+    return allEventTypes;
+  };
+
+  const availableEventTypes = getAvailableEventTypes();
 
   const handleNext = () => {
     // Validation
@@ -180,165 +240,53 @@ const Step1: React.FC<Step1Props> = ({ isVisible, onClose, onNext, onPrevious, f
             <p className="text-gray-600 text-sm">Tell us about your event</p>
           </div>
 
-          {/* Event Type Selection Badges */}
+          {/* Event Type Selection Badges - Dynamic from Database */}
           <div className="mb-8">
+            
+
             <div className="grid grid-cols-2 gap-4">
-              {/* Keynote Speaker */}
+              {availableEventTypes.map((eventTypeOption, index) => (
               <div 
+                  key={index}
                 className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  eventType === 'Keynote Speaker' 
+                    eventType === eventTypeOption.name 
                     ? 'border-[#FF6B35] bg-[#FF6B35]/5' 
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
-                onClick={() => handleEventTypeSelect('Keynote Speaker')}
-              >
-                <div className="flex items-center">
-                  <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
-                    eventType === 'Keynote Speaker' 
+                  onClick={() => handleEventTypeSelect(eventTypeOption.name)}
+                >
+                  <div className="flex items-start">
+                    <div className={`w-4 h-4 rounded-full border-2 mr-3 mt-0.5 flex-shrink-0 ${
+                      eventType === eventTypeOption.name 
                       ? 'border-[#FF6B35] bg-[#FF6B35]' 
                       : 'border-gray-300'
                   }`}>
-                    {eventType === 'Keynote Speaker' && (
+                      {eventType === eventTypeOption.name && (
                       <div className="w-full h-full rounded-full bg-[#FF6B35]"></div>
                     )}
                   </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">Keynote Speaker</h4>
-                    <p className="text-sm text-gray-500">Main presentation at your event</p>
+                    <div className="flex-1">
+                      <h4 className="font-medium text-gray-900">{eventTypeOption.name}</h4>
+                      {eventTypeOption.description && (
+                        <p className="text-xs text-gray-500 mt-0.5">{eventTypeOption.description}</p>
+                      )}
+                      {eventTypeOption.price > 0 && (
+                        <p className="text-xs text-[#FF6B35] font-semibold mt-1">
+                          {eventTypeOption.currency} {eventTypeOption.price.toLocaleString()}
+                        </p>
+                    )}
+                  </div>
                   </div>
                 </div>
+              ))}
               </div>
 
-              {/* Workshop */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  eventType === 'Workshop' 
-                    ? 'border-[#FF6B35] bg-[#FF6B35]/5' 
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => handleEventTypeSelect('Workshop')}
-              >
-                <div className="flex items-center">
-                  <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
-                    eventType === 'Workshop' 
-                      ? 'border-[#FF6B35] bg-[#FF6B35]' 
-                      : 'border-gray-300'
-                  }`}>
-                    {eventType === 'Workshop' && (
-                      <div className="w-full h-full rounded-full bg-[#FF6B35]"></div>
-                    )}
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">Workshop</h4>
-                    <p className="text-sm text-gray-500">Interactive workshop or masterclass</p>
-                  </div>
-                </div>
+            {availableEventTypes.length === 0 && (
+              <div className="text-center py-8 bg-gray-50 rounded-lg border border-gray-200">
+                <p className="text-gray-500">No event types available for the selected date.</p>
+                <p className="text-sm text-gray-400 mt-1">Please select a different date.</p>
               </div>
-
-              {/* Panel Discussion */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  eventType === 'Panel Discussion' 
-                    ? 'border-[#FF6B35] bg-[#FF6B35]/5' 
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => handleEventTypeSelect('Panel Discussion')}
-              >
-                <div className="flex items-center">
-                  <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
-                    eventType === 'Panel Discussion' 
-                      ? 'border-[#FF6B35] bg-[#FF6B35]' 
-                      : 'border-gray-300'
-                  }`}>
-                    {eventType === 'Panel Discussion' && (
-                      <div className="w-full h-full rounded-full bg-[#FF6B35]"></div>
-                    )}
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">Panel Discussion</h4>
-                    <p className="text-sm text-gray-500">Participate in a panel discussion</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Breakout Session */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  eventType === 'Breakout Session' 
-                    ? 'border-[#FF6B35] bg-[#FF6B35]/5' 
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => handleEventTypeSelect('Breakout Session')}
-              >
-                <div className="flex items-center">
-                  <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
-                    eventType === 'Breakout Session' 
-                      ? 'border-[#FF6B35] bg-[#FF6B35]' 
-                      : 'border-gray-300'
-                  }`}>
-                    {eventType === 'Breakout Session' && (
-                      <div className="w-full h-full rounded-full bg-[#FF6B35]"></div>
-                    )}
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">Breakout Session</h4>
-                    <p className="text-sm text-gray-500">Focused session on specific topic</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Consultation */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  eventType === 'Consultation' 
-                    ? 'border-[#FF6B35] bg-[#FF6B35]/5' 
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => handleEventTypeSelect('Consultation')}
-              >
-                <div className="flex items-center">
-                  <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
-                    eventType === 'Consultation' 
-                      ? 'border-[#FF6B35] bg-[#FF6B35]' 
-                      : 'border-gray-300'
-                  }`}>
-                    {eventType === 'Consultation' && (
-                      <div className="w-full h-full rounded-full bg-[#FF6B35]"></div>
-                    )}
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">Consultation</h4>
-                    <p className="text-sm text-gray-500">Private consultation or advisory session</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Mentorship */}
-              <div 
-                className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                  eventType === 'Mentorship' 
-                    ? 'border-[#FF6B35] bg-[#FF6B35]/5' 
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => handleEventTypeSelect('Mentorship')}
-              >
-                <div className="flex items-center">
-                  <div className={`w-4 h-4 rounded-full border-2 mr-3 ${
-                    eventType === 'Mentorship' 
-                      ? 'border-[#FF6B35] bg-[#FF6B35]' 
-                      : 'border-gray-300'
-                  }`}>
-                    {eventType === 'Mentorship' && (
-                      <div className="w-full h-full rounded-full bg-[#FF6B35]"></div>
-                    )}
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">Mentorship</h4>
-                    <p className="text-sm text-gray-500">Ongoing mentorship arrangement</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
 
 

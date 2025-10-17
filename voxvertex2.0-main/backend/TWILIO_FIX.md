@@ -16,7 +16,7 @@ Your current Twilio phone number `8210508119` is not a valid Twilio phone number
 2. **Navigate to**: Phone Numbers → Manage → Buy a number
 3. **Select India (+91)** as country
 4. **Choose a number** with SMS capabilities
-5. **Complete purchase** (usually $1-2/month)
+5. **Complete purchase** (usually ₹100-200/month)
 
 ### Option 2: Use Test Credentials (For Development)
 

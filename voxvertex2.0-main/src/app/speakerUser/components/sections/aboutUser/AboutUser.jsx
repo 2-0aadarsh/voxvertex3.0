@@ -214,7 +214,7 @@ const AboutUser = memo(() => {
           },
           {
             icon: EventIcon,
-            value: "$ 0", // Revenue - to be implemented later
+            value: "₹", // Revenue - to be implemented later
             label: "Revenue",
           },
           {

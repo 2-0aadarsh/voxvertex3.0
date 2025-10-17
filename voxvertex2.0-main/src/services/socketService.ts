@@ -597,7 +597,7 @@ class SocketService {
         _id: `negotiation_accepted_${Date.now()}`,
         type: 'negotiation',
         title: 'Negotiation Accepted',
-        content: `Negotiation accepted: $${data.negotiation.finalAgreement.amount}`,
+        content: `Negotiation accepted: ₹₹{data.negotiation.finalAgreement.amount}`,
         user: store.getState().auth.user?._id || '',
         conversationId: data.negotiation.conversation,
         messageId: data.message._id,

@@ -161,7 +161,7 @@ const specializations = [
 #### **Marketplace Data**
 - ✅ Rating (default 4.5, can be enhanced)
 - ✅ Total Bookings (default 0, can be enhanced)
-- ✅ Price Range (default $3,000-$10,000, can be enhanced)
+- ✅ Price Range (default ₹3,00,000-₹10,00,000, can be enhanced)
 
 ### 8. **Future Enhancement Opportunities**
 

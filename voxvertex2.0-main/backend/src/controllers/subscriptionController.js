@@ -151,7 +151,7 @@ const validateProductionCard = async (details) => {
     };
   }
 
-  // In production, you might want to do a $0 authorization with Razorpay
+  // In production, you might want to do a ₹0 authorization with Razorpay
   try {
     const testAmount = 100; // ₹1 in paise for validation
     const order = await razorpayInstance.orders.create({

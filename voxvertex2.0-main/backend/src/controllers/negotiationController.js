@@ -291,7 +291,7 @@ export const acceptProposal = async (req, res) => {
       }
       
       await booking.save();
-      console.log(`📋 Updated booking ${booking._id} with negotiated amount: $${oldAmount} → $${lastProposal.amount} (status: ${booking.status})`);
+      console.log(`📋 Updated booking ${booking._id} with negotiated amount: ₹₹{oldAmount} → ₹₹{lastProposal.amount} (status: ${booking.status})`);
 
       // Block availability slot for confirmed booking
       if (booking.status === 'accepted') {

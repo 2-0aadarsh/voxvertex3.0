@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface EventType {
   name: string;
@@ -19,19 +19,19 @@ interface PricingCardProps {
   onClose?: () => void;
 }
 
-const PricingCard: React.FC<PricingCardProps> = ({ 
-  eventTypes = [], 
-  selectedDate, 
-  isLoading = false, 
+const PricingCard: React.FC<PricingCardProps> = ({
+  eventTypes = [],
+  selectedDate,
+  isLoading = false,
   error,
-  onClose
+  onClose,
 }) => {
   // Format currency
   const formatCurrency = (amount: number, currency: string) => {
-    if (currency === 'INR') {
+    if (currency === "INR") {
       return `₹${amount.toLocaleString()}`;
-    } else if (currency === 'USD') {
-      return `$${amount.toLocaleString()}`;
+    } else if (currency === "USD") {
+      return `₹${amount.toLocaleString()}`;
     } else {
       return `${amount.toLocaleString()} ${currency}`;
     }
@@ -39,11 +39,11 @@ const PricingCard: React.FC<PricingCardProps> = ({
 
   // Format date for display
   const formatSelectedDate = (date: Date) => {
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
   };
 
@@ -51,13 +51,18 @@ const PricingCard: React.FC<PricingCardProps> = ({
   if (isLoading) {
     return (
       <div className="bg-white rounded-lg overflow-hidden shadow-sm">
-        <div className="p-4 text-white font-semibold" style={{ backgroundColor: '#FF6B35' }}>
+        <div
+          className="p-4 text-white font-semibold"
+          style={{ backgroundColor: "#FF6B35" }}
+        >
           Pricing
         </div>
         <div className="p-5">
           <div className="flex items-center justify-center py-8">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#FF6B35]"></div>
-            <span className="ml-3 text-gray-600 text-sm">Loading pricing...</span>
+            <span className="ml-3 text-gray-600 text-sm">
+              Loading pricing...
+            </span>
           </div>
         </div>
       </div>
@@ -68,7 +73,10 @@ const PricingCard: React.FC<PricingCardProps> = ({
   if (error) {
     return (
       <div className="bg-white rounded-lg overflow-hidden shadow-sm">
-        <div className="p-4 text-white font-semibold" style={{ backgroundColor: '#FF6B35' }}>
+        <div
+          className="p-4 text-white font-semibold"
+          style={{ backgroundColor: "#FF6B35" }}
+        >
           Pricing
         </div>
         <div className="p-5">
@@ -85,7 +93,10 @@ const PricingCard: React.FC<PricingCardProps> = ({
   if (!eventTypes || eventTypes.length === 0) {
     return (
       <div className="bg-white rounded-lg overflow-hidden shadow-sm">
-        <div className="p-4 text-white font-semibold" style={{ backgroundColor: '#FF6B35' }}>
+        <div
+          className="p-4 text-white font-semibold"
+          style={{ backgroundColor: "#FF6B35" }}
+        >
           Pricing
         </div>
         <div className="p-5">
@@ -99,7 +110,10 @@ const PricingCard: React.FC<PricingCardProps> = ({
 
   return (
     <div className="bg-white rounded-lg overflow-hidden shadow-sm">
-      <div className="p-4 text-white font-semibold flex justify-between items-start" style={{ backgroundColor: '#FF6B35' }}>
+      <div
+        className="p-4 text-white font-semibold flex justify-between items-start"
+        style={{ backgroundColor: "#FF6B35" }}
+      >
         <div>
           Pricing
           {selectedDate && (
@@ -114,13 +128,23 @@ const PricingCard: React.FC<PricingCardProps> = ({
             className="text-white hover:text-gray-200 transition-colors p-1"
             title="Close pricing"
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         )}
       </div>
-      
+
       <div className="p-5">
         <div className="space-y-4">
           {eventTypes.map((category, categoryIndex) => (
@@ -131,16 +155,17 @@ const PricingCard: React.FC<PricingCardProps> = ({
                   {category.category}
                 </h4>
               </div>
-              
+
               {/* Events in this category */}
               <div className="space-y-2">
                 {category.events.map((event, eventIndex) => (
-                  <div 
+                  <div
                     key={eventIndex}
                     className={`flex justify-between items-center py-2 px-3 rounded-lg transition-colors hover:bg-gray-50 ${
-                      eventIndex === category.events.length - 1 && categoryIndex === eventTypes.length - 1 
-                        ? '' 
-                        : 'border-b border-gray-100'
+                      eventIndex === category.events.length - 1 &&
+                      categoryIndex === eventTypes.length - 1
+                        ? ""
+                        : "border-b border-gray-100"
                     }`}
                   >
                     <div className="flex-1">
@@ -159,7 +184,7 @@ const PricingCard: React.FC<PricingCardProps> = ({
                   </div>
                 ))}
               </div>
-              
+
               {/* Add spacing between categories */}
               {categoryIndex < eventTypes.length - 1 && (
                 <div className="mt-4 pt-2 border-t border-gray-100"></div>
@@ -167,13 +192,14 @@ const PricingCard: React.FC<PricingCardProps> = ({
             </div>
           ))}
         </div>
-        
+
         <div className="mt-6 pt-4 border-t border-gray-200">
           <div className="flex items-start space-x-2">
             <div className="w-1 h-1 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
             <p className="text-xs text-gray-500 leading-relaxed">
-              Prices are for the selected date and may vary based on event requirements, travel, and duration. 
-              Contact the speaker for custom pricing options.
+              Prices are for the selected date and may vary based on event
+              requirements, travel, and duration. Contact the speaker for custom
+              pricing options.
             </p>
           </div>
         </div>

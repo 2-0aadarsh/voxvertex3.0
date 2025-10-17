@@ -13,6 +13,7 @@ import {
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useGetAvailabilitiesQuery } from "@/store/slices/availabilitySlice";
 import { useGetCurrentUserQuery } from "@/store/slices/authSlice";
+import { isPastDate, getCurrentDateInUserTimezone } from "@/utils/dateUtils";
 import dynamic from "next/dynamic";
 
 // Dynamic imports for Calendar sub-components
@@ -26,6 +27,13 @@ const CalendarHeader = dynamic(() => import("./CalendarHeader"), {
 const DatesGrid = dynamic(() => import("./DatesGrid"), {
   loading: () => (
     <div className="h-96 bg-gray-100 animate-pulse rounded-lg"></div>
+  ),
+  ssr: false,
+});
+
+const TimezoneInfo = dynamic(() => import("./TimezoneInfo"), {
+  loading: () => (
+    <div className="h-16 bg-blue-50 animate-pulse rounded-lg mb-4"></div>
   ),
   ssr: false,
 });
@@ -82,9 +90,8 @@ const Calendar = () => {
   };
 
   const handleDateClick = (date) => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    if (date < today) return;
+    // Use timezone-aware date comparison
+    if (isPastDate(date)) return;
 
     if (multiSelect) {
       setSelectedDates((prev) =>
@@ -137,6 +144,8 @@ const Calendar = () => {
       </Suspense>
 
       <div className="flex-1 bg-[#ffffff] border border-[#FF6B35]/50 rounded-b-2xl p-6">
+        <TimezoneInfo />
+        
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={handlePrev}

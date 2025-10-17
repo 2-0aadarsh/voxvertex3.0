@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { X, Plane, Building, Plus, Calendar } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { X, Plane, Building, Plus, Calendar } from "lucide-react";
 
 interface FormData {
   eventName: string;
@@ -37,74 +37,101 @@ const Step3: React.FC<Step3Props> = ({
   const [speakerFeeSelected, setSpeakerFeeSelected] = useState(false);
   const [honorariumSelected, setHonorariumSelected] = useState(false);
 
-  const [speakerFeeAmount, setSpeakerFeeAmount] = useState('0');
-  const [honorariumAmount, setHonorariumAmount] = useState('0');
+  const [speakerFeeAmount, setSpeakerFeeAmount] = useState("");
+  const [honorariumAmount, setHonorariumAmount] = useState("");
 
   const [travelExpenses, setTravelExpenses] = useState(false);
   const [lodgingAccommodation, setLodgingAccommodation] = useState(false);
   const [additionalArrangements, setAdditionalArrangements] = useState(false);
   const [localTransportation, setLocalTransportation] = useState(false);
   const [meals, setMeals] = useState(false);
-  const [additionalArrangementsText, setAdditionalArrangementsText] = useState('');
+  const [additionalArrangementsText, setAdditionalArrangementsText] =
+    useState("");
 
-  const [checkInDate, setCheckInDate] = useState('');
-  const [checkOutDate, setCheckOutDate] = useState('');
+  const [checkInDate, setCheckInDate] = useState("");
+  const [checkOutDate, setCheckOutDate] = useState("");
 
   useEffect(() => {
-    if (formData.offerAmount) {
-      // Assuming offerAmount is sum of both, initialize honorariumAmount only for now
-      setHonorariumAmount(formData.offerAmount.toString());
+    if (formData.specialRequests)
+      setAdditionalArrangementsText(formData.specialRequests);
+
+    // If we have an offerAmount and need to split it back into components
+    if (formData.offerAmount && formData.offerAmount > 0) {
+      // Only initialize if both fields are still at default values (empty)
+      // This prevents overwriting user input when navigating between steps
+      if (speakerFeeAmount === "" && honorariumAmount === "") {
+        // If only speaker fee was selected, put all amount in speaker fee
+        if (speakerFeeSelected && !honorariumSelected) {
+          setSpeakerFeeAmount(formData.offerAmount.toString());
+        }
+        // If only honorarium was selected, put all amount in honorarium
+        else if (!speakerFeeSelected && honorariumSelected) {
+          setHonorariumAmount(formData.offerAmount.toString());
+        }
+        // If both were selected, we need to make an assumption or ask user
+        // For now, let's put it in speaker fee as default
+        else if (speakerFeeSelected && honorariumSelected) {
+          setSpeakerFeeAmount(formData.offerAmount.toString());
+        }
+      }
     }
-    if (formData.specialRequests) setAdditionalArrangementsText(formData.specialRequests);
-  }, [formData]);
+  }, [formData, speakerFeeSelected, honorariumSelected]);
 
   const formatDateForDisplay = (dateString: string) => {
-    if (!dateString) return '';
+    if (!dateString) return "";
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
+    return date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
   const getMinDate = () => {
     const today = new Date();
-    return today.toISOString().split('T')[0];
+    return today.toISOString().split("T")[0];
   };
 
   const getMinCheckoutDate = () => {
     if (!checkInDate) return getMinDate();
     const checkinDate = new Date(checkInDate);
     checkinDate.setDate(checkinDate.getDate() + 1);
-    return checkinDate.toISOString().split('T')[0];
+    return checkinDate.toISOString().split("T")[0];
   };
 
   const handleNext = () => {
-    const speakerAmountNum = parseInt(speakerFeeAmount) || 0;
-    const honorariumAmountNum = parseInt(honorariumAmount) || 0;
+    const speakerAmountNum = speakerFeeAmount
+      ? parseInt(speakerFeeAmount) || 0
+      : 0;
+    const honorariumAmountNum = honorariumAmount
+      ? parseInt(honorariumAmount) || 0
+      : 0;
 
     const totalAmount = speakerAmountNum + honorariumAmountNum;
 
     updateFormData({
       offerAmount: totalAmount,
       specialRequests: additionalArrangementsText,
-      currency: '$',
+      currency: "₹",
     });
     onNext();
   };
 
   const handlePrevious = () => {
-    const speakerAmountNum = parseInt(speakerFeeAmount) || 0;
-    const honorariumAmountNum = parseInt(honorariumAmount) || 0;
+    const speakerAmountNum = speakerFeeAmount
+      ? parseInt(speakerFeeAmount) || 0
+      : 0;
+    const honorariumAmountNum = honorariumAmount
+      ? parseInt(honorariumAmount) || 0
+      : 0;
 
     const totalAmount = speakerAmountNum + honorariumAmountNum;
 
     updateFormData({
       offerAmount: totalAmount,
       specialRequests: additionalArrangementsText,
-      currency: '$',
+      currency: "₹",
     });
     onPrevious();
   };
@@ -181,27 +208,36 @@ const Step3: React.FC<Step3Props> = ({
               Compensation & Arrangements
             </h3>
             <p className="text-gray-600 text-sm">
-              Define the compensation and additional arrangements for your speaker.
+              Define the compensation and additional arrangements for your
+              speaker.
             </p>
           </div>
 
           {/* Primary Compensation Section */}
           <div className="border border-[#FF6B35] rounded-lg p-6 mb-6">
-            <h4 className="font-medium text-gray-900 mb-4">Primary Compensation</h4>
+            <h4 className="font-medium text-gray-900 mb-4">
+              Primary Compensation
+            </h4>
             <div className="mb-4">
-              <label className="block text-sm text-[#FF6B35] mb-2">Compensation Type *</label>
+              <label className="block text-sm text-[#FF6B35] mb-2">
+                Compensation Type *
+              </label>
               <div className="grid grid-cols-2 gap-4">
                 {/* Speaker Fee */}
                 <div
                   className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                    speakerFeeSelected ? 'border-[#FF6B35] bg-[#FF6B35]/5' : 'border-gray-200 hover:border-gray-300'
+                    speakerFeeSelected
+                      ? "border-[#FF6B35] bg-[#FF6B35]/5"
+                      : "border-gray-200 hover:border-gray-300"
                   }`}
                   onClick={() => setSpeakerFeeSelected(!speakerFeeSelected)}
                 >
                   <div className="flex items-center">
                     <div
                       className={`w-4 h-4 rounded border-2 mr-3 flex items-center justify-center ${
-                        speakerFeeSelected ? 'border-[#FF6B35] bg-[#FF6B35]' : 'border-gray-300'
+                        speakerFeeSelected
+                          ? "border-[#FF6B35] bg-[#FF6B35]"
+                          : "border-gray-300"
                       }`}
                     >
                       {speakerFeeSelected && (
@@ -220,7 +256,9 @@ const Step3: React.FC<Step3Props> = ({
                     </div>
                     <div>
                       <h5 className="font-medium text-gray-900">Speaker Fee</h5>
-                      <p className="text-sm text-gray-500">Professional speaking fee</p>
+                      <p className="text-sm text-gray-500">
+                        Professional speaking fee
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -228,14 +266,18 @@ const Step3: React.FC<Step3Props> = ({
                 {/* Honorarium */}
                 <div
                   className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                    honorariumSelected ? 'border-[#FF6B35] bg-[#FF6B35]/5' : 'border-gray-200 hover:border-gray-300'
+                    honorariumSelected
+                      ? "border-[#FF6B35] bg-[#FF6B35]/5"
+                      : "border-gray-200 hover:border-gray-300"
                   }`}
                   onClick={() => setHonorariumSelected(!honorariumSelected)}
                 >
                   <div className="flex items-center">
                     <div
                       className={`w-4 h-4 rounded border-2 mr-3 flex items-center justify-center ${
-                        honorariumSelected ? 'border-[#FF6B35] bg-[#FF6B35]' : 'border-gray-300'
+                        honorariumSelected
+                          ? "border-[#FF6B35] bg-[#FF6B35]"
+                          : "border-gray-300"
                       }`}
                     >
                       {honorariumSelected && (
@@ -254,7 +296,9 @@ const Step3: React.FC<Step3Props> = ({
                     </div>
                     <div>
                       <h5 className="font-medium text-gray-900">Honorarium</h5>
-                      <p className="text-sm text-gray-500">Token of appreciation</p>
+                      <p className="text-sm text-gray-500">
+                        Token of appreciation
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -266,7 +310,7 @@ const Step3: React.FC<Step3Props> = ({
               className="grid gap-4"
               style={{
                 gridTemplateColumns:
-                  speakerFeeSelected && honorariumSelected ? '1fr 1fr' : '1fr',
+                  speakerFeeSelected && honorariumSelected ? "1fr 1fr" : "1fr",
               }}
             >
               {speakerFeeSelected && (
@@ -276,7 +320,7 @@ const Step3: React.FC<Step3Props> = ({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
-                      $
+                      ₹
                     </span>
                     <input
                       type="text"
@@ -296,7 +340,7 @@ const Step3: React.FC<Step3Props> = ({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
-                      $
+                      ₹
                     </span>
                     <input
                       type="text"
@@ -319,17 +363,19 @@ const Step3: React.FC<Step3Props> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <Plane className="w-5 h-5 text-[#FF6B35] mr-3" />
-                    <span className="font-medium text-gray-900">Travel Expenses</span>
+                    <span className="font-medium text-gray-900">
+                      Travel Expenses
+                    </span>
                   </div>
                   <button
                     onClick={() => setTravelExpenses(!travelExpenses)}
                     className={`w-12 h-6 rounded-full transition-colors ${
-                      travelExpenses ? 'bg-[#FF6B35]' : 'bg-gray-300'
+                      travelExpenses ? "bg-[#FF6B35]" : "bg-gray-300"
                     }`}
                   >
                     <div
                       className={`w-5 h-5 bg-white rounded-full transition-transform ${
-                        travelExpenses ? 'translate-x-6' : 'translate-x-0.5'
+                        travelExpenses ? "translate-x-6" : "translate-x-0.5"
                       }`}
                     ></div>
                   </button>
@@ -356,9 +402,13 @@ const Step3: React.FC<Step3Props> = ({
                       <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FF6B35] focus:border-[#FF6B35] text-sm appearance-none bg-white">
                         <option value="">Select arrangement</option>
                         <option value="arrange">We arrange and pay</option>
-                        <option value="reimburse">Speaker books, we reimburse</option>
+                        <option value="reimburse">
+                          Speaker books, we reimburse
+                        </option>
                       </select>
-                      <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">Arrangement</label>
+                      <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">
+                        Arrangement
+                      </label>
                     </div>
                   </div>
 
@@ -368,7 +418,9 @@ const Step3: React.FC<Step3Props> = ({
                       placeholder="0"
                       className="w-full px-3 py-2 pl-8 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FF6B35] focus:border-[#FF6B35] text-sm bg-orange-50"
                     />
-                    <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">$</span>
+                    <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
+                      ₹
+                    </span>
                     <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">
                       Amount <span className="text-[#FF6B35]">*</span>
                     </label>
@@ -383,17 +435,23 @@ const Step3: React.FC<Step3Props> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <Building className="w-5 h-5 text-[#FF6B35] mr-3" />
-                    <span className="font-medium text-gray-900">Lodging & Accommodation</span>
+                    <span className="font-medium text-gray-900">
+                      Lodging & Accommodation
+                    </span>
                   </div>
                   <button
-                    onClick={() => setLodgingAccommodation(!lodgingAccommodation)}
+                    onClick={() =>
+                      setLodgingAccommodation(!lodgingAccommodation)
+                    }
                     className={`w-12 h-6 rounded-full transition-colors ${
-                      lodgingAccommodation ? 'bg-[#FF6B35]' : 'bg-gray-300'
+                      lodgingAccommodation ? "bg-[#FF6B35]" : "bg-gray-300"
                     }`}
                   >
                     <div
                       className={`w-5 h-5 bg-white rounded-full transition-transform ${
-                        lodgingAccommodation ? 'translate-x-6' : 'translate-x-0.5'
+                        lodgingAccommodation
+                          ? "translate-x-6"
+                          : "translate-x-0.5"
                       }`}
                     ></div>
                   </button>
@@ -420,9 +478,13 @@ const Step3: React.FC<Step3Props> = ({
                       <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FF6B35] focus:border-[#FF6B35] text-sm appearance-none bg-white">
                         <option value="">Select arrangement</option>
                         <option value="arrange">We arrange and pay</option>
-                        <option value="reimburse">Speaker books, we reimburse</option>
+                        <option value="reimburse">
+                          Speaker books, we reimburse
+                        </option>
                       </select>
-                      <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">Arrangement</label>
+                      <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">
+                        Arrangement
+                      </label>
                     </div>
                   </div>
 
@@ -439,7 +501,9 @@ const Step3: React.FC<Step3Props> = ({
                         Check-in date
                       </label>
                       {checkInDate && (
-                        <div className="mt-1 text-xs text-gray-500">{formatDateForDisplay(checkInDate)}</div>
+                        <div className="mt-1 text-xs text-gray-500">
+                          {formatDateForDisplay(checkInDate)}
+                        </div>
                       )}
                     </div>
 
@@ -451,9 +515,13 @@ const Step3: React.FC<Step3Props> = ({
                         min={getMinCheckoutDate()}
                         className="w-full px-3 py-2 pr-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FF6B35] focus:border-[#FF6B35] text-sm"
                       />
-                      <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">Check Out Date</label>
+                      <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">
+                        Check Out Date
+                      </label>
                       {checkOutDate && (
-                        <div className="mt-1 text-xs text-gray-500">{formatDateForDisplay(checkOutDate)}</div>
+                        <div className="mt-1 text-xs text-gray-500">
+                          {formatDateForDisplay(checkOutDate)}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -465,7 +533,7 @@ const Step3: React.FC<Step3Props> = ({
                       className="w-full px-3 py-2 pl-8 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FF6B35] focus:border-[#FF6B35] text-sm bg-orange-50"
                     />
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
-                      $
+                      ₹
                     </span>
                     <label className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#FF6B35]">
                       Amount <span className="text-[#FF6B35]">*</span>
@@ -481,17 +549,23 @@ const Step3: React.FC<Step3Props> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <Plus className="w-5 h-5 text-[#FF6B35] mr-3" />
-                    <span className="font-medium text-gray-900">Additional Arrangements</span>
+                    <span className="font-medium text-gray-900">
+                      Additional Arrangements
+                    </span>
                   </div>
                   <button
-                    onClick={() => setAdditionalArrangements(!additionalArrangements)}
+                    onClick={() =>
+                      setAdditionalArrangements(!additionalArrangements)
+                    }
                     className={`w-12 h-6 rounded-full transition-colors ${
-                      additionalArrangements ? 'bg-[#FF6B35]' : 'bg-gray-300'
+                      additionalArrangements ? "bg-[#FF6B35]" : "bg-gray-300"
                     }`}
                   >
                     <div
                       className={`w-5 h-5 bg-white rounded-full transition-transform ${
-                        additionalArrangements ? 'translate-x-6' : 'translate-x-0.5'
+                        additionalArrangements
+                          ? "translate-x-6"
+                          : "translate-x-0.5"
                       }`}
                     ></div>
                   </button>
@@ -504,18 +578,28 @@ const Step3: React.FC<Step3Props> = ({
                     {/* Local Transportation */}
                     <div
                       className={`border-1 border-[#FF6B35] rounded-lg p-4 cursor-pointer transition-all ${
-                        localTransportation ? 'bg-[#FF6B35]/5' : 'hover:bg-gray-50'
+                        localTransportation
+                          ? "bg-[#FF6B35]/5"
+                          : "hover:bg-gray-50"
                       }`}
-                      onClick={() => setLocalTransportation(!localTransportation)}
+                      onClick={() =>
+                        setLocalTransportation(!localTransportation)
+                      }
                     >
                       <div className="flex items-center justify-between">
                         <div>
-                          <h5 className="font-medium text-gray-900">Local Transportation</h5>
-                          <p className="text-sm text-gray-500">Airport pickup, local transport</p>
+                          <h5 className="font-medium text-gray-900">
+                            Local Transportation
+                          </h5>
+                          <p className="text-sm text-gray-500">
+                            Airport pickup, local transport
+                          </p>
                         </div>
                         <div
                           className={`w-4 h-4 rounded-full ${
-                            localTransportation ? 'bg-[#FF6B35]' : 'border border-gray-300'
+                            localTransportation
+                              ? "bg-[#FF6B35]"
+                              : "border border-gray-300"
                           }`}
                         ></div>
                       </div>
@@ -524,18 +608,20 @@ const Step3: React.FC<Step3Props> = ({
                     {/* Meals */}
                     <div
                       className={`border-1 border-[#FF6B35] rounded-lg p-4 cursor-pointer transition-all ${
-                        meals ? 'bg-[#FF6B35]/5' : 'hover:bg-gray-50'
+                        meals ? "bg-[#FF6B35]/5" : "hover:bg-gray-50"
                       }`}
                       onClick={() => setMeals(!meals)}
                     >
                       <div className="flex items-center justify-between">
                         <div>
                           <h5 className="font-medium text-gray-900">Meals</h5>
-                          <p className="text-sm text-gray-500">Breakfast, lunch, dinner</p>
+                          <p className="text-sm text-gray-500">
+                            Breakfast, lunch, dinner
+                          </p>
                         </div>
                         <div
                           className={`w-4 h-4 rounded-full ${
-                            meals ? 'bg-[#FF6B35]' : 'border border-gray-300'
+                            meals ? "bg-[#FF6B35]" : "border border-gray-300"
                           }`}
                         ></div>
                       </div>
@@ -543,10 +629,14 @@ const Step3: React.FC<Step3Props> = ({
                   </div>
 
                   <div>
-                    <label className="block text-sm text-[#FF6B35] mb-2">Additional Arrangements</label>
+                    <label className="block text-sm text-[#FF6B35] mb-2">
+                      Additional Arrangements
+                    </label>
                     <textarea
                       value={additionalArrangementsText}
-                      onChange={(e) => setAdditionalArrangementsText(e.target.value)}
+                      onChange={(e) =>
+                        setAdditionalArrangementsText(e.target.value)
+                      }
                       rows={3}
                       placeholder="Any other expenses or special arrangements..."
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FF6B35] focus:border-[#FF6B35] text-sm resize-none"

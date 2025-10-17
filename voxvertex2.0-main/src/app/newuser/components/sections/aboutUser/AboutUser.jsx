@@ -90,7 +90,7 @@ const AboutUser = () => {
             ? "Event Organizer"
             : user.role === "speaker"
             ? "Speaker"
-            : user.role || "Professional"),
+            : user.role || "Participant"),
         description: user.bio || user.about || "No description available",
         profilePic: user.profileImageUrl || user.profileImage?.url || null,
         domains: domains,

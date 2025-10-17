@@ -111,7 +111,7 @@ Creates a counter-proposal with a new amount.
 {
   "amount": 7500,
   "currency": "USD",
-  "message": "I can do it for $7,500"
+  "message": "I can do it for ₹7,50,000"
 }
 ```
 
@@ -127,13 +127,13 @@ Creates a counter-proposal with a new amount.
       "currency": "USD",
       "proposedBy": "speaker-id",
       "proposedAt": "2024-01-15T11:00:00Z",
-      "message": "I can do it for $7,500"
+      "message": "I can do it for ₹7,50,000"
     },
     "status": "active"
   },
   "message": {
     "_id": "message-id",
-    "content": "💰 Counter-proposal: USD 7500 - I can do it for $7,500",
+    "content": "💰 Counter-proposal: INR 750000 - I can do it for ₹7,50,000",
     "messageType": "negotiation_proposal"
   }
 }
@@ -373,7 +373,7 @@ POST /api/negotiations/negotiation-456/propose
 {
   "amount": 7500,
   "currency": "USD",
-  "message": "I can do it for $7,500"
+  "message": "I can do it for ₹7,50,000"
 }
 ```
 

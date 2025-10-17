@@ -15,6 +15,7 @@ import Step2 from './steps/step2';
 import Step3 from './steps/step3';
 import Step4 from './steps/step4';
 import { Speaker } from '@/store/types';
+import { useGetDetailedSpeakerProfileQuery } from '@/store/slices/speakerProfileSlice';
 
 
 // Extended Speaker interface for display purposes
@@ -218,6 +219,12 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
   const [isBookingModalVisible, setIsBookingModalVisible] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [isSaving, setIsSaving] = useState(false);
+
+  // Fetch detailed speaker profile with availability data
+  const { data: detailedProfileData, isLoading: isLoadingProfile } = useGetDetailedSpeakerProfileQuery(
+    speaker._id,
+    { skip: !isBookingModalVisible } // Only fetch when booking modal is open
+  );
 
   // Add form data state to collect data from all steps
   const [formData, setFormData] = useState<FormData>({
@@ -703,6 +710,8 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
         onPrevious={handlePreviousStep}
         formData={formData}
         updateFormData={updateFormData}
+        selectedDate={formData.date}
+        availability={detailedProfileData?.data?.availability}
       />
       <Step3
         isVisible={isBookingModalVisible && currentStep === 3}

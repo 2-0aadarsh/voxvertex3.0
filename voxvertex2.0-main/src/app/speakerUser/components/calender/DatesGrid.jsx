@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { addDays, format, isSameMonth, isSameDay } from "date-fns";
 import { memo } from "react";
+import { getDateClassName, formatTimeSlotsForTimezone, getUserTimezone } from "@/utils/dateUtils";
 
 // helper to compare dates only (yyyy-MM-dd)
 const formatDateOnly = (date) => {
@@ -66,20 +67,7 @@ const DatesGrid = memo(
           <div
             key={day}
             onClick={() => inCurrentMonth && onDateClick(cloneDay)}
-            className={`
-            flex flex-col items-start justify-start p-2 rounded-xl cursor-pointer transition
-            ${inCurrentMonth ? "border border-[#FF6B35]" : "border-none"}
-            ${
-              isSelected && inCurrentMonth
-                ? "bg-[#FF6B35]/45 border-opacity-15 border-[1px]"
-                : ""
-            }
-            ${
-              inCurrentMonth
-                ? "text-[#FF6B35] font-semibold text-lg"
-                : "text-gray-400"
-            }
-          `}
+            className={getDateClassName(cloneDay, inCurrentMonth, isSelected)}
             style={{ height: "105px", width: "135px" }}
           >
             {inCurrentMonth ? format(day, "d") : ""}
@@ -87,9 +75,17 @@ const DatesGrid = memo(
             {/* Availability slot(s) */}
             {dayAvailability && (
               <div className="mt-2 bg-[#FF6B35]/10 text-[#FF6B35] text-xs px-2 py-1 rounded-md">
-                {dayAvailability.timeSlots
-                  .map((slot) => `${slot.startTime} - ${slot.endTime}`)
-                  .join(", ")}
+                {(() => {
+                  const userTimezone = getUserTimezone();
+                  const formattedSlots = formatTimeSlotsForTimezone(
+                    dayAvailability.timeSlots,
+                    userTimezone,
+                    cloneDay
+                  );
+                  return formattedSlots
+                    .map((slot) => slot.displayTime)
+                    .join(", ");
+                })()}
               </div>
             )}
           </div>

@@ -143,7 +143,7 @@ Content-Type: application/json
 {
   "amount": 7500,
   "currency": "USD",
-  "message": "Thank you for the opportunity! I can do it for $7,500, which includes travel expenses and preparation time."
+  "message": "Thank you for the opportunity! I can do it for ₹7,50,000, which includes travel expenses and preparation time."
 }
 ```
 
@@ -159,7 +159,7 @@ Content-Type: application/json
       "currency": "USD",
       "proposedBy": "speaker-id",
       "proposedAt": "2024-01-15T11:00:00Z",
-      "message": "Thank you for the opportunity! I can do it for $7,500..."
+      "message": "Thank you for the opportunity! I can do it for ₹7,50,000..."
     },
     "status": "active"
   }
@@ -175,7 +175,7 @@ Authorization: Bearer <organizer-jwt-token>
 Content-Type: application/json
 
 {
-  "message": "Perfect! $7,500 works for us. We're excited to have you speak at our conference. I'll send over the contract details shortly."
+  "message": "Perfect! ₹7,50,000 works for us. We're excited to have you speak at our conference. I'll send over the contract details shortly."
 }
 ```
 
@@ -208,7 +208,7 @@ Authorization: Bearer <speaker-jwt-token>
 Content-Type: application/json
 
 {
-  "message": "I appreciate the offer, but $5,000 is below my standard rate for conferences of this size."
+  "message": "I appreciate the offer, but ₹5,00,000 is below my standard rate for conferences of this size."
 }
 ```
 
@@ -223,7 +223,7 @@ Content-Type: application/json
 {
   "amount": 6500,
   "currency": "USD",
-  "message": "I understand. How about $6,500? This includes all travel and accommodation expenses."
+  "message": "I understand. How about ₹6,50,000? This includes all travel and accommodation expenses."
 }
 ```
 
