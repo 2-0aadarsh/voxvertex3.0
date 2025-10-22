@@ -14,8 +14,8 @@ import { useSocket } from '@/hooks/useSocket';
 import { setActiveConversation } from '@/store/slices/messagingSlice';
 import { useGetUserConversationsQuery } from '@/store/slices/messagingSlice';
 
-// Dynamic import for Navbar
-const Navbar = dynamic(() => import('@/components/Navbar'), {
+// Dynamic import for UnifiedHeader
+const UnifiedHeader = dynamic(() => import('@/components/UnifiedHeader'), {
   loading: () => <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div></div>,
   ssr: false
 });
@@ -103,11 +103,9 @@ export default function MessagesPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <Suspense fallback={<div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div></div>}>
-        <Navbar 
+        <UnifiedHeader 
           user={user || undefined}
           currentUserData={currentUserData}
-          isAuthenticated={isAuthenticated}
-          forceHomepageStyle={true}
           getProfileImageUrl={getProfileImageUrl}
         />
       </Suspense>
@@ -116,7 +114,7 @@ export default function MessagesPage() {
         <Sidebar userRole="newuser" />
         
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col lg:ml-[19%] mt-5">
+        <div className="flex-1 flex flex-col lg:ml-[19%] mt-32">
           {/* Page Header */}
           <div className="bg-white border-b border-gray-200 px-6 py-6">
             <div className="max-w-7xl mx-auto">

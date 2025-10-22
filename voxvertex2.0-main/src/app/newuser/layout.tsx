@@ -3,20 +3,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
+import UnifiedHeader from "@/components/UnifiedHeader";
 import { useAuth } from "@/store/hooks";
 import { useGetCurrentUserQuery } from "@/store/slices/authSlice";
-
-// Dynamic imports
-const ProfileHeader = dynamic(
-  () => import("./components/header/ProfileHeader"),
-  {
-    loading: () => (
-      <div className="h-32 bg-white border-b border-gray-200 animate-pulse"></div>
-    ),
-    ssr: false,
-  }
-);
 
 const Sidebar = dynamic(() => import("@/components/Sidebar"), {
   loading: () => <div className="w-64 bg-gray-100"></div>,
@@ -81,7 +70,7 @@ export default function NewUserLayout({
   }, []);
 
   // Authentication hooks
-  const { user, isAuthenticated } = useAuth();
+  const { user } = useAuth();
   const { data: currentUserData } = useGetCurrentUserQuery();
 
   // Helper function to get profile image URL
@@ -110,50 +99,55 @@ export default function NewUserLayout({
   };
 
   return (
-    <div className={`${geistSans.variable} ${geistMono.variable} antialiased p-4 bg-[#fffbf5]`}>
+    <div className={`${geistSans.variable} ${geistMono.variable} antialiased p-4 bg-[#fffbf5] `}>
 
       <Suspense
         fallback={
           <div className="h-32 bg-white border-b border-gray-200 animate-pulse p-3b fixed"></div>
         }
       >
-        <ProfileHeader />
+        <UnifiedHeader 
+          variant="authenticated"
+          user={user}
+          currentUserData={currentUserData}
+          getProfileImageUrl={getProfileImageUrl}
+        />
       </Suspense>
 
-      <div className="flex flex-col lg:flex-row min-h-screen">
+      <div className="flex flex-col lg:flex-row min-h-screen gap-10 items-center justify-between">
         {/* Sidebar (Fixed) */}
         <Suspense fallback={<div className="w-64 "></div>}>
           <Sidebar />
         </Suspense>
         
-        <div className="w-full bg-[#fffbf5] ml-64 pt-24">
-          <main className="flex flex-col items-center justify-between gap-5 py-5 px-4 lg:px-0">
+        <div className="w-full bg-[#fffbf5] ml-[19%] pt-24 ">
+          <main className="flex flex-col items-center justify-between gap-5  px-4 lg:px-0">
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AboutUser user={user || currentUserData?.user} />
+              <AboutUser />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Post user={user || currentUserData?.user} />
+              <Post />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <WorkExperience user={user || currentUserData?.user} />
+              <WorkExperience />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Education user={user || currentUserData?.user} />
+              <Education />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AwardsAndCertifications user={user || currentUserData?.user} />
+              <AwardsAndCertifications />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeaturedVideos user={user || currentUserData?.user} />
+              <FeaturedVideos />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeedbackReviews user={user || currentUserData?.user} />
+              <FeedbackReviews />
             </Suspense>
           </main>
         </div>

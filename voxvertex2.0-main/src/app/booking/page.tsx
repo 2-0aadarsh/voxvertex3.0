@@ -12,8 +12,8 @@ import SpeakerBookingManagement from "./components/SpeakerBookingManagement";
 import Sidebar from "@/components/Sidebar";
 import { useUserRole } from "@/utils/roleUtils";
 
-// Dynamic import for Navbar (same as Privacy Policy)
-const Navbar = dynamic(() => import("@/components/Navbar"), {
+// Dynamic import for UnifiedHeader
+const UnifiedHeader = dynamic(() => import("@/components/UnifiedHeader"), {
   loading: () => (
     <div className="h-16 bg-[#fffbf5] border-b border-gray-200 flex items-center justify-center">
       <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div>
@@ -139,17 +139,15 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
               <Sidebar />
-              <div className="ml-64 pt-20">
-                <div className="p-6">
+              <div className="ml-64 ">
+                <div className="px-6 mt-32">
                   <div className="bg-[#FF6B35]/50 px-6 py-4 rounded-md mb-6">
                     <h1 className="text-2xl font-bold text-black mb-2">
                       Speaker Management
@@ -193,11 +191,9 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
@@ -218,11 +214,9 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
@@ -240,11 +234,9 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
@@ -271,11 +263,9 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
@@ -296,11 +286,9 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
@@ -318,11 +306,9 @@ export default function BookingPage() {
                   </div>
                 }
               >
-                <Navbar
+                <UnifiedHeader
                   user={user || undefined}
                   currentUserData={currentUserData}
-                  isAuthenticated={isAuthenticated}
-                  forceHomepageStyle={true}
                   getProfileImageUrl={getProfileImageUrl}
                 />
               </Suspense>
@@ -346,11 +332,9 @@ export default function BookingPage() {
             </div>
           }
         >
-          <Navbar
+          <UnifiedHeader
             user={user || undefined}
             currentUserData={currentUserData}
-            isAuthenticated={isAuthenticated}
-            forceHomepageStyle={true}
             getProfileImageUrl={getProfileImageUrl}
           />
         </Suspense>

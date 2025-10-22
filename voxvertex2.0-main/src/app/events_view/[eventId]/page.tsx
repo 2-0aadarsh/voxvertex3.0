@@ -12,7 +12,7 @@ import Actions from './components/Actions'
 import { useGetEventByIdQuery } from '@/store/slices/enhancedEventSlice'
 import type { EnhancedEvent } from '@/app/events_page/types/eventTypes'
 import Sidebar from '@/components/Sidebar'
-import Navbar from '@/components/Navbar'
+import UnifiedHeader from '@/components/UnifiedHeader'
 import { useAuth } from '@/store/hooks'
 import { useGetCurrentUserQuery } from '@/store/slices/authSlice'
 
@@ -219,11 +219,9 @@ export default function EventDetailsPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Sidebar */}
       <Sidebar />
-      <Navbar 
+      <UnifiedHeader 
         user={user || undefined}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={getProfileImageUrl}
       />
       {/* Main Content */}

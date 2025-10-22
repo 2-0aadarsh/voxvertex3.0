@@ -47,7 +47,7 @@ const SpeakerMarketplaceContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 border-4">
+    <div className="min-h-screen bg-gray-50 ">
       {/* Header */}
       <Suspense fallback={<div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div></div>}>
         <Navbar 

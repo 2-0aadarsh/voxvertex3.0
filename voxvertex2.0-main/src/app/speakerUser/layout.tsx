@@ -3,15 +3,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
+import UnifiedHeader from "@/components/UnifiedHeader";
 import { useAuth } from "@/store/hooks";
 import { useGetCurrentUserQuery } from "@/store/slices/authSlice";
-
-// Dynamic imports for better performance
-const ProfileHeader = dynamic(() => import("./components/header/ProfileHeader"), {
-  loading: () => <div className="h-32 bg-white border-b border-gray-200 animate-pulse"></div>,
-  ssr: false
-});
 
 const Sidebar = dynamic(() => import("@/components/Sidebar"), {
   loading: () => <div className="w-64 bg-gray-100 animate-pulse h-screen"></div>,
@@ -125,25 +119,23 @@ export default function SpeakerUserLayout({
           <div className="h-32 bg-white border-b border-gray-200 animate-pulse p-3b fixed"></div>
         }
       >
-        {/* <Navbar 
-          user={user || undefined}
+        <UnifiedHeader 
+          variant="authenticated"
+          user={user}
           currentUserData={currentUserData}
-          isAuthenticated={isAuthenticated}
-          forceHomepageStyle={true}
-          getProfileImageUrl={(url) => getProfileImageUrl(url)}
-        /> */}
-        <ProfileHeader />
+          getProfileImageUrl={getProfileImageUrl}
+        />
       </Suspense>
 
-      <div className="flex flex-col lg:flex-row min-h-screen">
+      <div className="flex flex-col lg:flex-row min-h-screen gap-10">
         <Suspense fallback={<div className="w-64 bg-gray-100 animate-pulse h-screen"></div>}>
           <Sidebar />
         </Suspense>
         
-        <div className="w-full bg-[#fffbf5] ml-64 pt-24">
+        <div className="w-full bg-[#fffbf5] ml-[19%] pt-24">
           <main className="flex flex-col items-center justify-between gap-5 py-5 px-4 lg:px-0">
             <Suspense fallback={<div className="bg-white py-6 animate-pulse h-64"></div>}>
-              <AboutUser user={user || currentUserData?.user} />
+              <AboutUser />
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
@@ -151,27 +143,27 @@ export default function SpeakerUserLayout({
             </Suspense>
 
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Post user={user || currentUserData?.user} />
+              <Post />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <WorkExperience user={user || currentUserData?.user} />
+              <WorkExperience />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <Education user={user || currentUserData?.user} />
+              <Education />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <AwardsAndCertifications user={user || currentUserData?.user} />
+              <AwardsAndCertifications />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeaturedVideos user={user || currentUserData?.user} />
+              <FeaturedVideos />
             </Suspense>
             
             <Suspense fallback={<div className="bg-white p-6 animate-pulse h-64"></div>}>
-              <FeedbackReviews user={user || currentUserData?.user} />
+              <FeedbackReviews />
             </Suspense>
           </main>
         </div>

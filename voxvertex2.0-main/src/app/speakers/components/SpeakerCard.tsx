@@ -499,7 +499,7 @@ const SpeakerCard: React.FC<SpeakerCardProps> = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-3 border-4">
+          <div className="flex gap-3 ">
             <button 
               onClick={handleViewProfile}
               disabled={!canViewProfile}

@@ -83,7 +83,7 @@ const FeedbackReviews: React.FC<FeedbackReviewsProps> = ({
   };
 
   return (
-    <div className={`w-[1154px] bg-white rounded-lg shadow-sm border border-gray-200 ${className}`}>
+    <div className={`w-[1170px] bg-white rounded-lg shadow-sm border border-gray-200 ${className}`}>
       {/* Header Section */}
       <div className="p-6 border-b border-gray-200">
         <div className="flex items-start justify-between">

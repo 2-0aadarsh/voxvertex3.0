@@ -84,7 +84,7 @@ const FeaturedVideos = () => {
 
   return (
     <>
-      <section className="w-[1154px] bg-[#ffffff] py-4 shadow-md rounded-[13.01px]">
+      <section className="w-[1170px] bg-[#ffffff] py-4 shadow-md rounded-[13.01px]">
         {/* Header section */}
         <div className="w-[90%] mx-auto ">
           <SectionHeader

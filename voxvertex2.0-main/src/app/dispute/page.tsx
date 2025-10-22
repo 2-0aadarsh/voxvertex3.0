@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 import { useGetDisputesQuery } from '../../store/api/disputApi';
 import { Dispute } from './types/disputeTypes';
 import Sidebar from '@/components/Sidebar';
-import Navbar from '@/components/Navbar';
+import UnifiedHeader from '@/components/UnifiedHeader';
 import { useAuth } from '@/store/hooks';
 import { useGetCurrentUserQuery } from '@/store/slices/authSlice';
 
@@ -104,16 +104,14 @@ console.log("filtered data", filtered);
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar 
+      <UnifiedHeader 
         user={user || undefined}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={getProfileImageUrl}
       />
       <Sidebar />
       
-      <div className="ml-64">
+      <div className="ml-64 mt-24">
         <main className="flex-1 p-8">
           <div className="bg-gradient-to-r from-[#FF9974] via-[#FFB194] to-[#FFCBB8] rounded-lg flex justify-between items-center p-6 mb-8">
             <div>

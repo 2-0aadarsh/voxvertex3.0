@@ -154,7 +154,7 @@ const AboutUser = () => {
   // Show loading state
   if (isLoading || isUserLoading || isProfileLoading || !userData) {
     return (
-      <div className="w-full max-w-[1154px] h-auto bg-[#FFFDFB] shadow-md rounded-lg mx-auto p-4 animate-pulse">
+      <div className="w-full max-w-[1190px]  h-auto bg-[#FFFDFB] shadow-md rounded-lg mx-auto p-4 animate-pulse">
         <div className="h-40 bg-gray-200 rounded mb-4"></div>
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div className="h-20 bg-gray-200 rounded"></div>
@@ -192,7 +192,7 @@ const AboutUser = () => {
   }
 
   return (
-    <div className="w-full max-w-[1154px] h-auto bg-[#FFFDFB] shadow-md rounded-lg mx-auto">
+    <div className="w-full max-w-[1170px] h-auto bg-[#FFFDFB] shadow-md rounded-lg mx-auto">
       <HeaderSection
         name={userData.name}
         role={userData.role}

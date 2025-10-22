@@ -335,7 +335,7 @@ export default function SpeakerDatabasePage() {
   }
 
   return (
-    <div className="bg-[#fffbf5] rounded-xl shadow-sm border border-gray-300 p-6 min-h-[calc(100vh-280px)]">
+    <div className="bg-[#fffbf5] rounded-xl shadow-sm border border-gray-300 p-6  min-h-[calc(100vh-280px)]">
       {/* Header with Add Speaker Button */}
       <div className="flex items-center justify-between mb-6">
         <div>

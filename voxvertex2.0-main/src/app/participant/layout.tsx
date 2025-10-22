@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/store/hooks";
 import { useGetCurrentUserQuery } from "@/store/slices/authSlice";
-import ProfileHeader from "../newuser/components/header/ProfileHeader"
+import UnifiedHeader from "@/components/UnifiedHeader";
 // import Sidebar from "./components/sidebar/Sidebar";
 import Sidebar from "@/components/Sidebar";
 import AboutUser from "./components/sections/aboutUser/AboutUser"
@@ -57,7 +57,11 @@ export default function ParticipantLayout({
 
   return (
     <div className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <ProfileHeader />
+      <UnifiedHeader 
+        variant="authenticated"
+        user={user}
+        currentUserData={currentUserData}
+      />
       <div className="flex flex-col lg:flex-row items-stretch justify-between min-h-screen">
         <Sidebar />
         <div className="w-full bg-[#fffbf5] ml-64" style={{ marginTop: '7rem', minHeight: 'calc(100vh - 7rem)' }}>

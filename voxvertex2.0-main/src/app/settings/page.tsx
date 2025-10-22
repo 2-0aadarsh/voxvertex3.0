@@ -12,7 +12,7 @@ import {
   Check,
 } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
-import ProfileHeader from "@/app/speakerUser/components/header/ProfileHeader";
+import UnifiedHeader from "@/components/UnifiedHeader";
 import { useDeleteAccountMutation } from "@/store/api/accountApi";
 import { useAuth } from "@/store/hooks";
 import { useRouter } from "next/navigation";
@@ -359,11 +359,11 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <ProfileHeader />
+      <UnifiedHeader />
       <Sidebar userRole="user" />
-      <div className="ml-64 pt-20 p-6">
+      <div className="ml-[20%] pt-14 p-6">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-8 mt-20">
           <div className="flex items-center space-x-3 mb-2">
             <div className="w-8 h-8 bg-[#FF6B35] rounded-lg flex items-center justify-center">
               <Settings className="w-5 h-5 text-white" />

@@ -38,7 +38,7 @@ const BottomHalf = dynamic(() => import("./components/BottomHalf"), {
   ssr: false,
 });
 
-const Navbar = dynamic(() => import("@/components/Navbar"), {
+const UnifiedHeader = dynamic(() => import("@/components/UnifiedHeader"), {
   loading: () => (
     <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center">
       <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div>
@@ -515,11 +515,10 @@ export default function EventManagementPage() {
             </div>
           }
         >
-          <Navbar 
+          <UnifiedHeader 
+            variant="public"
             user={user || undefined}
             currentUserData={currentUserData}
-            isAuthenticated={isAuthenticated}
-            forceHomepageStyle={true}
             getProfileImageUrl={getProfileImageUrl}
           />
         </Suspense>

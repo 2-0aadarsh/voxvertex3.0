@@ -11,7 +11,7 @@ import AddonsStep from '../components/steps/AddonsStep'
 import PoliciesStep from '../components/steps/PoliciesStep'
 import ReviewPublishStep from '../components/steps/ReviewPublishStep'
 import Sidebar from '@/components/Sidebar'
-import Navbar from '@/components/Navbar'
+import UnifiedHeader from '@/components/UnifiedHeader'
 import { useAuth } from '@/store/hooks'
 import { useGetCurrentUserQuery } from '@/store/slices/authSlice'
 import useEventForm from '../hooks/useEventForm'
@@ -318,11 +318,9 @@ export default function CreateEvent() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar 
+      <UnifiedHeader 
         user={user || undefined}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={(url) => getProfileImageUrl(url)}
       />
       <Sidebar />

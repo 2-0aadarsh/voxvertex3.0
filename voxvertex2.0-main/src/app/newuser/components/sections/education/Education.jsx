@@ -261,7 +261,7 @@ const Education = () => {
 
   return (
     <>
-      <div className="w-[1154px] bg-[#ffffff] py-4 shadow-md rounded-[13.01px] ">
+      <div className="w-[1170px] bg-[#ffffff] py-4 shadow-md rounded-[13.01px] ">
         <div className="w-[90%] mx-auto ">
           <SectionHeader
             id="education"

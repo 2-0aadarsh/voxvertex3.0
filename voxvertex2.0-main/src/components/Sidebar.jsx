@@ -201,8 +201,8 @@ const Sidebar = ({ userRole = "newuser" }) => {
 
   return (
     <div
-      className="fixed top-32 left-4 w-64 bg-white shadow-md z-40 rounded-xl"
-      style={{ height: "calc(100vh - 96px)" }}
+      className="fixed top-28 border-2 left-6 w-64 bg-white shadow-md z-40 rounded-xl"
+      style={{ height: "calc(100vh - 126px)" }}
     >
       <div className="p-6 h-full flex flex-col">
         {/* Main Menu */}

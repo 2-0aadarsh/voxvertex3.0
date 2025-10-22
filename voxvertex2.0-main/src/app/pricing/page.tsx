@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import UnifiedHeader from '@/components/UnifiedHeader';
 import { useAuth } from '@/store/hooks';
 import { useGetCurrentUserQuery } from '@/store/slices/authSlice';
 import { useGetSubscriptionStatusQuery } from '@/store/slices/subscriptionSlice';
@@ -295,11 +295,10 @@ const VoxvertexPricingPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <Navbar 
+      <UnifiedHeader 
+        variant="public"
         user={user || undefined}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={getProfileImageUrl}
       />
 

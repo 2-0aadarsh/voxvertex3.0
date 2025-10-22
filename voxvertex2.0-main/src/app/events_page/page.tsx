@@ -18,7 +18,7 @@ import {
   useDeleteEventMutation
 } from '@/store/slices/enhancedEventSlice'
 import Sidebar from '@/components/Sidebar'
-import Navbar from '@/components/Navbar'
+import UnifiedHeader from '@/components/UnifiedHeader'
 import type { EnhancedEvent } from './types/eventTypes'
 
 export default function EventManagement() {
@@ -149,17 +149,15 @@ export default function EventManagement() {
         <div className="fixed inset-0 bg-[#FF6B35]/20 z-40"></div>
       )}
       
-      <Navbar 
+      <UnifiedHeader 
         user={user || undefined}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={getProfileImageUrl}
       />
       <Sidebar />
 
       {/* Main Content */}
-      <div className="ml-64  bg-gray-50 min-h-screen">
+      <div className="ml-64 mt-24  bg-gray-50 min-h-screen">
         <main className="flex-1 p-8">
           <div className="bg-gradient-to-r from-[#FF9974] via-[#FFB194] to-[#FFCBB8] rounded-lg flex justify-between items-center p-6 mb-8">
             <div>

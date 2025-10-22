@@ -1,6 +1,6 @@
 'use client';
 import React from 'react'
-import Navbar from '@/components/Navbar'
+import UnifiedHeader from '@/components/UnifiedHeader'
 // import Box from './components/box'
 import Grid from './components/grid'
 import Banner from './components/banner'
@@ -41,11 +41,10 @@ const Dashboard = () => {
 
   return (
     <div className='w-full'>
-      <Navbar 
+      <UnifiedHeader 
+        variant="public"
         user={user || undefined}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={getProfileImageUrl}
       />
       <Banner/>

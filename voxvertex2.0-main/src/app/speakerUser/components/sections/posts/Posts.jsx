@@ -151,7 +151,7 @@ const Post = () => {
   };
 
   return (
-    <section className="w-[1154px] bg-[#ffffff] pb-4 shadow-md rounded-lg">
+    <section className="w-[1170px] bg-[#ffffff] pb-4 shadow-md rounded-lg">
       <PostHeader recentPosts={recentPosts} />
       <GeneratePost onPost={handleNewPost} />
       <RecentPosts

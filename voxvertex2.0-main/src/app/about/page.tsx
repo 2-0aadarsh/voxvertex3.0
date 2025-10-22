@@ -16,7 +16,7 @@ import {
   Crown,
   BarChart3
 } from 'lucide-react';
-import Navbar from '../../components/Navbar';
+import UnifiedHeader from '../../components/UnifiedHeader';
 import Footer from '../../components/Footer';
 import { useAuth } from '@/store/hooks';
 import { useGetCurrentUserQuery } from '@/store/slices/authSlice';
@@ -43,11 +43,10 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#fffbf5]">
       {/* Header */}
-      <Navbar 
+      <UnifiedHeader 
+        variant="public"
         user={user}
         currentUserData={currentUserData}
-        isAuthenticated={isAuthenticated}
-        forceHomepageStyle={true}
         getProfileImageUrl={getProfileImageUrl}
       />
 

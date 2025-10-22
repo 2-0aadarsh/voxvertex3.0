@@ -15,7 +15,7 @@ export default function DocumentsPage({
   const isSpeaker = userRole === "speaker";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white mt-8">
       <div className="ml-64 pt-20">
         {/* Orange Header Card */}
         <div className="p-6">
